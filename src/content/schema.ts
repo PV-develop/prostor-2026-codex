@@ -15,6 +15,27 @@ export const blockSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('hero'), ...heading, accent: text.optional(),
     primaryCTA: link, secondaryCTA: link.optional(),
+    visualPreset: z.enum(['performance', 'static']).default('performance'),
+    particleShape: z.enum(['pyramid', 'direct', 'target', 'spiral']).default('pyramid'),
+  }),
+  z.strictObject({
+    type: z.literal('seo-hub'),
+    approach: z.array(z.strictObject({ title: text, description: text })).min(1),
+    work: z.array(z.strictObject({
+      title: text, description: text, short: text, phase: text, image: text,
+      label: text.optional(), detail: text.optional(),
+    })).min(1),
+    metrics: z.array(z.strictObject({ title: text, description: text, required: text })).min(1),
+    pricing: z.array(z.strictObject({ name: text, budget: text, price: text, description: text })).min(1),
+    directions: z.array(z.strictObject({ label: text, title: text, description: text, href: text })).min(1),
+    notFor: text,
+  }),
+  z.strictObject({
+    type: z.literal('blog'), heading: text,
+    posts: z.array(z.strictObject({
+      image: text, date: text, title: text, description: text, section: text, href: text.optional(),
+    })).min(1),
+    allHref: text.optional(),
   }),
   z.strictObject({
     type: z.literal('cases'), heading: text, caseIds: z.array(text).min(1),
@@ -29,8 +50,11 @@ export const blockSchema = z.discriminatedUnion('type', [
     caption: text.optional(), cta: link.optional(),
     items: z.array(z.strictObject({ title: text, description: text })).min(1),
   }),
+  z.strictObject({ type: z.literal('expert'), heading: text, id: text.optional() }),
   z.strictObject({
     type: z.literal('contacts'), ...heading, submitLabel: text.optional(),
+    serviceRequest: z.boolean().default(false),
+    scenarioOptions: z.array(text).default(['Не определились', 'Запуск', 'Улучшение текущего продвижения']),
     brief: z.strictObject({ ...heading, secondLine: text.optional(), cta: link }).optional(),
   }),
 ]);

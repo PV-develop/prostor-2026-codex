@@ -1,9 +1,9 @@
 ---
 import type { ServiceCard } from './ServiceCardGrid.astro';
-interface Props { items: ServiceCard[]; featuredTitle?: string; featuredText?: string; }
-const { items, featuredTitle, featuredText } = Astro.props;
+interface Props { items: ServiceCard[]; featuredTitle?: string; featuredText?: string; ariaLabel?: string; }
+const { items, featuredTitle, featuredText, ariaLabel = 'Как принимаем решения о распределении бюджета' } = Astro.props;
 ---
-<div class:list={["service-decision-matrix", !featuredTitle && "service-decision-matrix--full"]} role="table" aria-label="Как принимаем решения о распределении бюджета">
+<div class:list={["service-decision-matrix", !featuredTitle && "service-decision-matrix--full"]} role="table" aria-label={ariaLabel}>
   <div class="service-decision-matrix__main">
   {items.map((item, index) => <div class="service-decision-matrix__row" role="row">
     <div class="service-decision-matrix__question" role="cell"><span class="service-decision-matrix__index">{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3></div>

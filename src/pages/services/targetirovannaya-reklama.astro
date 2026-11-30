@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceHero from '../../components/blocks/ServiceHero.astro';
+import BusinessTasks from '../../components/blocks/BusinessTasks.astro';
+import ExpertContactForm from '../../components/blocks/ExpertContactForm.astro';
+import ServiceDecisionMatrix from '../../components/blocks/ServiceDecisionMatrix.astro';
+import StageTimeline from '../../components/blocks/StageTimeline.astro';
+import Cases from '../../components/home/Cases.astro';
+import Pricing from '../../components/blocks/Pricing.astro';
+import Faq from '../../components/blocks/Faq.astro';
+import Contacts from '../../components/home/Contacts.astro';
+import {
+  targetedHero, targetedTasks, targetedWork, targetedPlatforms,
+  targetedScenarios, targetedPricing, targetedPricingExtra, targetedFaq,
+} from '../../data/targeted-advertising';
+import { resolveCases } from '../../data/cases';
+import '../../styles/global.css';
+import '../../styles/performance.css';
+
+const title = 'Таргетированная реклама в VK, MAX и Telegram — Простор';
+const description = 'Запуск, ведение и аудит рекламы в социальных платформах и мессенджерах. Подбираем аудитории, предложения и форматы, оцениваем качество обращений.';
+const cases = await resolveCases(['legal-company'], 'Таргетированная реклама');
+---
+<BaseLayout {title} {description}>
+  <main class="performance-page targeted-page">
+    <ServiceHero {...targetedHero} sections={['Задачи', 'Подход', 'Кейсы', 'Площадки', 'Сценарии', 'Стоимость', 'FAQ', 'Контакты']}>
+      <nav slot="breadcrumbs" class="targeted-breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a><span aria-hidden="true">/</span>
+        <a href="/services/performance-marketing/">Performance-маркетинг</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Таргетированная реклама</span>
+      </nav>
+    </ServiceHero>
+
+    <BusinessTasks items={targetedTasks} id="tasks" photo={{ src: '/src/chips/analytics-dashboard-reference.jpg', alt: 'Пример панели рекламной аналитики' }} caption="Запуск · развитие · аудит" cta={{ label: 'Обсудить мою задачу', href: '#contacts' }}>
+      <span slot="heading">С какой задачей <span>вы ищете рекламу</span></span>
+      <span slot="description">Помогаем выбрать следующий шаг — от первого теста до разбора текущих кампаний и качества обращений.</span>
+    </BusinessTasks>
+
+    <ExpertContactForm id="targeted-expert">
+      <span slot="heading">Обсудите запуск таргетированной рекламы с экспертом</span>
+    </ExpertContactForm>
+
+    <section class="pm-section targeted-approach" id="approach" data-page-nav="Подход" aria-labelledby="targeted-approach-title">
+      <div class="pm-section__title-row section-heading-pair">
+        <h2 class="page-display-heading section-heading-pair__title" id="targeted-approach-title">Результат зависит не только <span>от выбора аудитории</span></h2>
+        <p class="pm-section__lead section-heading-pair__subtitle">Сначала определяем, кому и с каким предложением показывать рекламу, куда вести пользователя и как оценивать результат. Затем проверяем связки на данных.</p>
+      </div>
+      <ServiceDecisionMatrix items={targetedWork} />
+      <p class="targeted-note">Количество креативов, видеопроизводство, дизайн посадочных страниц, создание бота, CRM-интеграции и ведение сообщества фиксируем в предложении. Рекомендация по сайту не означает, что его разработка включена.</p>
+    </section>
+
+    <Cases items={cases} id="cases" cta={{ label: 'Обсудить задачу', href: '#contacts' }}>
+      <Fragment slot="heading">Как мы решали задачи <span style="-webkit-text-stroke:2px #E9EBEF;color:transparent">продвижения</span></Fragment>
+    </Cases>
+    <div class="targeted-case-note"><p class="targeted-case-note__text">В кейсе показан общий результат performance-проекта. Он не приписывается одному рекламному каналу: перед публикацией кейсов по таргету отдельно указываем площадку, период и базу сравнения.</p></div>
+
+    <section class="pm-section targeted-platforms" id="platforms" data-page-nav="Площадки" aria-labelledby="targeted-platforms-title">
+      <div class="pm-section__title-row section-heading-pair">
+        <h2 class="page-display-heading section-heading-pair__title" id="targeted-platforms-title">Подбираем площадку <span>под аудиторию и задачу</span></h2>
+        <p class="pm-section__lead section-heading-pair__subtitle">Не заставляем заранее разбираться в рекламных кабинетах. Сравниваем доступные форматы, место перехода и возможность измерить нужное действие.</p>
+      </div>
+      <div class="targeted-platform-grid">
+        {targetedPlatforms.map((platform) => <article class="targeted-platform-card">
+          <h3>{platform.name}</h3>
+          <p>{platform.description}</p>
+          <p class="targeted-platform-card__note">{platform.note}</p>
+          <a href={platform.href}>{platform.cta}<span aria-hidden="true">→</span></a>
+        </article>)}
+      </div>
+      <aside class="targeted-retargeting">
+        <div><p class="targeted-kicker type-button">Сквозная механика</p><h3>Нужно повторно обратиться к знакомой аудитории?</h3></div>
+        <p>Проверим, какие сегменты и механики повторного контакта доступны в выбранной рекламной системе и какие данные для этого нужны.</p>
+        <a href="#contacts">Обсудить ретаргетинг <span aria-hidden="true">→</span></a>
+      </aside>
+      <p class="targeted-note targeted-note--platforms">В Telegram рекламные объявления и закупка размещений в каналах — разные форматы с разными условиями подготовки и отчётности. Разработка бота и регулярное ведение канала не входят автоматически в рекламу.</p>
+    </section>
+
+    <StageTimeline id="scenarios" navLabel="Сценарии" items={targetedScenarios}>
+      <span slot="heading">Одна площадка — <span>разные задачи продвижения</span></span>
+      <span slot="description">Сценарий определяет связку объявления, места перехода и действия, которое мы будем оценивать.</span>
+    </StageTimeline>
+
+    <section class="targeted-measurement" aria-labelledby="targeted-measurement-title">
+      <div class="targeted-measurement__head"><h2 id="targeted-measurement-title">Согласовываем результат <span>до запуска</span></h2></div>
+      <div class="targeted-measurement__grid">
+        <article><h3>Обращения</h3><p>Количество лидов и стоимость конкретного действия. Нужны цели, данные формы, разметка и правила учёта.</p></article>
+        <article><h3>Качество</h3><p>Квалифицированные обращения и их стоимость. Согласуем критерии качества и обратную связь.</p></article>
+        <article><h3>Продажи</h3><p>Заказы, выручка, ДРР или ROMI по общей методике и при наличии данных о расходах и прибыли.</p></article>
+        <article><h3>Аудитория и контент</h3><p>Подписки, охват или переходы — когда это целевые действия и заранее определена их роль.</p></article>
+      </div>
+      <p class="targeted-measurement__foot">Кабинеты используют разные окна и модели атрибуции. Проверяем дубли до объединения данных и не обещаем одинаковую сквозную аналитику для сайта, лид-формы, канала, бота и закупки постов.</p>
+    </section>
+
+    <Pricing items={targetedPricing} extra={targetedPricingExtra}>
+      <span slot="heading">Сколько стоит реклама <span>в соцсетях и мессенджерах</span></span>
+      <span slot="description">Стоимость работ агентства, рекламный бюджет и дополнительные услуги показываем отдельно. Налоги, комиссии и обязательные платежи уточняем по фактической модели расчёта.</span>
+    </Pricing>
+
+    <Faq items={targetedFaq}>
+      <span slot="heading">Вопросы о таргетированной рекламе</span>
+      <span slot="description">Разберём площадки, доступные данные, стоимость и условия аудита до того, как вы примете решение.</span>
+    </Faq>
+
+    <Contacts serviceRequest scenarioOptions={['Не определились', 'Запуск', 'Улучшение текущей рекламы', 'Аудит']} brief={{ heading: 'Запуск или аудит', secondLine: 'таргетированной рекламы', description: 'Расскажите о продукте и задаче. Уточним аудиторию, место перехода и что потребуется для оценки рекламы.', cta: { label: 'К задачам страницы', href: '#tasks' } }}>
+      <span slot="heading">Обсудим таргетированную <span>рекламу для вашего бизнеса</span></span>
+      <span slot="description">Выберите сценарий или опишите задачу — запуск, улучшение текущей рекламы или аудит.</span>
+    </Contacts>
+  </main>
+</BaseLayout>
+<script>
+  import '../../scripts/home';
+</script>
+<style is:global>
+.targeted-page{background:#E9EBEF;color:#0F0F0F}
+.targeted-breadcrumbs{position:absolute;z-index:6;top:112px;left:var(--gutter);display:flex;align-items:center;gap:12px;font:var(--type-meta);color:rgba(15,15,15,.58)}
+.targeted-breadcrumbs a{color:inherit;transition:color .2s}.targeted-breadcrumbs a:hover{color:#FA001E}
+.targeted-approach .service-decision-matrix{grid-template-columns:minmax(0,1fr)}
+.targeted-note{width:var(--guide-left);max-width:none;margin:28px 0 0 auto;color:rgba(15,15,15,.64);font:var(--type-body-small);line-height:1.6;text-align:right}
+.targeted-case-note{padding:0 var(--gutter) 48px;background:#0F0F0F;color:rgba(233,235,239,.68)}
+.targeted-case-note__text{width:var(--guide-left);max-width:none;margin:0 0 0 auto;font:var(--type-body-small);line-height:1.6;text-align:right}
+.targeted-platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.targeted-platform-card{background:#F4F5F7;padding:32px;min-height:370px;display:flex;flex-direction:column;align-items:flex-start}
+.targeted-platform-card h3{font:var(--type-h2);margin:0 0 14px;text-transform:uppercase}
+.targeted-platform-card p{font:var(--type-body);margin:0;max-width:440px}
+.targeted-platform-card .targeted-platform-card__note{margin-top:14px;font:var(--type-body-small);color:rgba(15,15,15,.62)}
+.targeted-page p.targeted-kicker.type-button{font:var(--type-button);letter-spacing:.12em;text-transform:uppercase;color:#BD0000}
+.targeted-platform-card>a,.targeted-retargeting>a{box-sizing:border-box;min-width:0;position:relative;isolation:isolate;margin-top:auto;padding:0 20px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;font:var(--type-button);letter-spacing:.1em;text-transform:uppercase;color:#0F0F0F;border:1px solid rgba(15,15,15,.4);background-image:linear-gradient(0deg,#0F0F0F 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s,transform .2s}
+.targeted-platform-card>a:hover,.targeted-platform-card>a:focus-visible{background-position:0 100%;color:#F4F5F7;border-color:#0F0F0F}
+.targeted-platform-card>a:active,.targeted-retargeting>a:active{transform:translateY(1px)}
+.targeted-retargeting>a{color:#E9EBEF;border-color:rgba(233,235,239,.55);background-image:linear-gradient(0deg,#E9EBEF 50%,transparent 50%)}
+.targeted-retargeting>a:hover,.targeted-retargeting>a:focus-visible{background-position:0 100%;color:#0F0F0F;border-color:#E9EBEF}
+.targeted-platform-card>a span,.targeted-retargeting>a span{color:#FA001E;transition:color .35s}
+.targeted-retargeting>a:hover span,.targeted-retargeting>a:focus-visible span{color:#0F0F0F}
+.targeted-retargeting{margin-top:12px;background:#0F0F0F;color:#E9EBEF;padding:32px;display:grid;grid-template-columns:1.05fr 1fr .7fr;gap:32px;align-items:center}
+.targeted-retargeting .targeted-kicker{margin:0 0 14px}.targeted-retargeting h3{margin:0;font:var(--type-h3);text-transform:uppercase}.targeted-retargeting>p{margin:0;font:var(--type-body);color:rgba(233,235,239,.72)}
+.targeted-retargeting>a{margin:0}
+.targeted-note--platforms{margin-top:20px}
+.targeted-measurement{background:#0F0F0F;color:#E9EBEF;padding:var(--section-space-y) var(--gutter)}
+.targeted-measurement__head{display:flow-root}.targeted-measurement h2{width:var(--guide-left);max-width:none;margin:0;font:var(--type-h2);text-align:left;text-transform:uppercase}.targeted-measurement h2 span{color:#FA001E}
+.targeted-measurement__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--section-content-gap);border-top:1px solid rgba(233,235,239,.25);border-bottom:1px solid rgba(233,235,239,.25)}
+.targeted-measurement__grid article{padding:26px 24px;border-right:1px solid rgba(233,235,239,.25)}.targeted-measurement__grid article:first-child{padding-left:0}.targeted-measurement__grid article:last-child{border:0}
+.targeted-measurement__grid h3{font:var(--type-h4);text-transform:uppercase;margin:0 0 14px}.targeted-measurement__grid p{margin:0;font:var(--type-body-small);color:rgba(233,235,239,.7)}
+.targeted-measurement__foot{width:var(--guide-left);max-width:none;margin:24px 0 0;font:var(--type-body-small);color:rgba(233,235,239,.62);text-align:left}
+.targeted-page #contacts .contacts-form__title span{color:#E9EBEF!important}
+@media(min-width:1001px){.targeted-page #faq .pm-faq__split{grid-template-columns:minmax(0,calc(var(--guide-left) - 80px)) minmax(0,1fr);column-gap:80px}}
+@media(max-width:1000px){.targeted-breadcrumbs{top:90px}.targeted-platform-grid{grid-template-columns:1fr}.targeted-platform-card{min-height:300px}.targeted-retargeting{grid-template-columns:1fr 1fr}.targeted-retargeting>a{grid-column:1/-1}.targeted-measurement__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.targeted-measurement__grid article:nth-child(2){border-right:0}.targeted-measurement__grid article:nth-child(n+3){border-top:1px solid rgba(233,235,239,.25)}}
+@media(max-width:760px){.targeted-note,.targeted-case-note__text,.targeted-measurement h2,.targeted-measurement__foot{width:100%;margin-left:0;text-align:left}}
+@media(max-width:680px){.targeted-breadcrumbs{position:relative;top:auto;left:auto;padding:18px 21px 0;gap:7px;flex-wrap:wrap}.targeted-approach .service-decision-matrix__row{grid-template-columns:1fr}.targeted-case-note{padding-inline:21px}.targeted-platform-card{padding:24px;min-height:0}.targeted-platform-card h3{margin-top:26px}.targeted-retargeting{grid-template-columns:1fr;padding:24px;gap:18px}.targeted-retargeting>a{grid-column:auto}.targeted-measurement{padding:var(--section-space-y) 21px}.targeted-measurement__grid{grid-template-columns:1fr}.targeted-measurement__grid article,.targeted-measurement__grid article:first-child{padding:20px 0;border-right:0;border-top:1px solid rgba(233,235,239,.25)}.targeted-measurement__grid article:first-child{border-top:0}.targeted-measurement__grid article:nth-child(n+3){border-top:1px solid rgba(233,235,239,.25)}.targeted-note{margin-top:22px}}
+</style>

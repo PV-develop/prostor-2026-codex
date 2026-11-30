@@ -5,11 +5,12 @@ const { items } = Astro.props;
 ---
 <section class="pm-metrics" id="metrics" data-page-nav="Метрики" aria-labelledby="pm-metrics-title">
   <div class="pm-section__title-row section-heading-pair"><h2 class="page-display-heading section-heading-pair__title" id="pm-metrics-title"><slot name="heading">Согласовываем показатели<br />до запуска</slot></h2><p class="section-heading-pair__subtitle" style="color:rgba(233,235,239,.72)"><slot name="description">Для каждого проекта выбираем применимые показатели и фиксируем, что именно считаем лидом, целевым обращением и продажей. При необходимости настраиваем аналитику: от базовых целей в Метрике до полноценной сквозной аналитики.</slot></p></div>
-  <div class="pm-metric-grid">
+  {Astro.slots.has('content') ? <slot name="content" /> : <div class="pm-metric-grid">
     {items.map((item, index) => (
       <article><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.description}</p></article>
     ))}
-  </div>
+  </div>}
+  {Astro.slots.has('foot') && <div class="pm-metrics__foot-wrap"><slot name="foot" /></div>}
 </section>
 <script>
   // Metrics sweep: a horizontal red line grows from the screen's left edge

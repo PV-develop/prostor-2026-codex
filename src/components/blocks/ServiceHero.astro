@@ -5,15 +5,16 @@ export interface ServiceCTA { label: string; href: string; }
 interface Props {
   sections?: string[];
   title: string;
+  accentPrefix?: string;
   accentText?: string;
   description: string;
   additionalLabel?: string;
   primaryCTA: ServiceCTA;
   secondaryCTA?: ServiceCTA;
   visualPreset?: 'performance' | 'static';
-  particleShape?: 'pyramid' | 'direct';
+  particleShape?: 'pyramid' | 'direct' | 'target' | 'spiral' | 'avito';
 }
-const { sections, title, accentText, description, additionalLabel, primaryCTA, secondaryCTA, visualPreset = 'static', particleShape = 'pyramid' } = Astro.props;
+const { sections, title, accentPrefix, accentText, description, additionalLabel, primaryCTA, secondaryCTA, visualPreset = 'static', particleShape = 'pyramid' } = Astro.props;
 ---
 <section data-screen-label="01 Сервисный экран" data-service-hero data-visual-preset={visualPreset} data-figure={visualPreset === 'performance' ? particleShape : undefined} style="position:relative;min-height:860px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;color:#0F0F0F">
   <SiteHeader {sections} activeSection="services" />
@@ -21,7 +22,7 @@ const { sections, title, accentText, description, additionalLabel, primaryCTA, s
   <div data-m="heropad" style="position:relative;padding:0 var(--gutter);display:flex;flex-direction:column;z-index:5">
     <div data-m="herogrid" style="position:relative;z-index:3;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:108px 0 48px;align-items:start">
       <HeroContent description={description} className="service-hero__content" style={visualPreset === 'performance' ? 'grid-column:1/8;grid-row:1/4' : 'grid-column:1/10;grid-row:1/4'}>
-        <Fragment slot="heading">{title}{accentText && <><br /><span style="color:#FA001E">{accentText}</span></>}</Fragment>
+        <Fragment slot="heading">{accentPrefix && <><span style="color:#FA001E">{accentPrefix}</span>{' '}</>}{title}{accentText && <><br /><span style="color:#FA001E">{accentText}</span></>}</Fragment>
         <Fragment slot="actions">
           <a href={primaryCTA.href} style="background-image:linear-gradient(0deg,#FA001E 50%,#0F0F0F 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;color:#E9EBEF;padding:28px 36px;font:var(--type-button);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:20px;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s" class="export-hover-127"><span class="service-hero__button-label">{primaryCTA.label}</span><span class="service-hero__button-icon">→</span></a>
           {secondaryCTA && <a href={secondaryCTA.href} style="border:1px solid rgba(15,15,15,.4);background-image:linear-gradient(0deg,#0F0F0F 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;padding:28px 28px;font:var(--type-button);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:16px;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s" class="export-hover-128"><span class="service-hero__button-label">{secondaryCTA.label}</span><span class="service-hero__button-icon">↗</span></a>}
@@ -43,8 +44,12 @@ const { sections, title, accentText, description, additionalLabel, primaryCTA, s
   [data-service-hero] [data-cap]{margin-left:auto!important}
 }
 @media (min-width: 769px) and (max-width: 1100px) {
-  [data-figure="direct"] .service-hero__content { grid-column: 1/8 !important; }
-  [data-figure="direct"] .hero-content__title { min-width: 0; max-width: 100%; }
+  [data-figure="direct"] .service-hero__content,
+  [data-figure="target"] .service-hero__content,
+  [data-figure="avito"] .service-hero__content { grid-column: 1/8 !important; }
+  [data-figure="direct"] .hero-content__title,
+  [data-figure="target"] .hero-content__title,
+  [data-figure="avito"] .hero-content__title { min-width: 0; max-width: 100%; }
 }
 @media(max-width:768px){
   [data-service-hero]{min-height:0!important}

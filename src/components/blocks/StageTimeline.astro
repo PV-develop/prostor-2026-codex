@@ -1,12 +1,22 @@
 ---
 import '../../styles/performance.css';
-import type { ProcessCard } from './ProcessCards.astro';
-interface Props { items: (ProcessCard & { short: string; phase: string; image: string })[] }
-const { items: stages } = Astro.props;
+interface StageTimelineItem {
+  title: string;
+  description: string;
+  short: string;
+  phase: string;
+  duration?: string;
+  label?: string;
+  detail?: string;
+  image: string;
+}
+interface Props { items: StageTimelineItem[]; id?: string; navLabel?: string }
+const { items: stages, id = 'stages', navLabel } = Astro.props;
+const headingId = `${id}-title`;
 ---
-<section class="pm-stage" id="stages" aria-labelledby="pm-stage-title" style={`--stage-n:${stages.length}`}>
+<section class="pm-stage" id={id} data-page-nav={navLabel} aria-labelledby={headingId} style={`--stage-n:${stages.length}`}>
   <header class="pm-stage__mobile-head section-heading-pair">
-    <h2 class="section-heading-pair__title" id="pm-stage-title"><slot name="heading">От диагностики <span>до оптимизации</span></slot></h2>
+    <h2 class="section-heading-pair__title" id={headingId}><slot name="heading">От диагностики <span>до оптимизации</span></slot></h2>
     <p class="pm-stage__lead section-heading-pair__subtitle"><slot name="description">Разбираем исходную ситуацию, согласуем план и запускаем кампании.</slot></p>
   </header>
   <div class="pm-stage__pin">
@@ -21,11 +31,10 @@ const { items: stages } = Astro.props;
       <div class="pm-stage__body">
         {stages.map((stage) => <article class="pm-stage__slide">
           <div class="pm-stage__info">
-            <p class="pm-stage__kicker">{stage.phase} / {stage.duration}</p>
+            <p class="pm-stage__kicker">{stage.phase}{stage.duration && ` / ${stage.duration}`}</p>
             <h3>{stage.title}</h3>
             <p class="pm-stage__desc">{stage.description}</p>
-            <p class="pm-stage__gain">{stage.label}</p>
-            <p class="pm-stage__result">{stage.detail}</p>
+            {stage.label && stage.detail && <><p class="pm-stage__gain">{stage.label}</p><p class="pm-stage__result">{stage.detail}</p></>}
           </div>
           <div class="pm-stage__visual"><img src={stage.image} alt="" loading="lazy" /></div>
         </article>)}

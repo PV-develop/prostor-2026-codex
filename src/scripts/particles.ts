@@ -11,7 +11,7 @@ export function initParticles(el, shape = 'text') {
     // Resting pose of the figure. The pyramid sits upright with a slight 3/4 yaw
     // and a raised camera so two side faces and the base geometry read as volume.
     // Softer perspective keeps the near base vertex from spilling past the hero.
-    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : { rz: 20, ry: -.18, rx: .06, f: F };
+    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : shape === 'target' ? { rz: 0, ry: .48, rx: .10, f: 1900 } : shape === 'spiral' ? { rz: -6, ry: .2, rx: .34, f: 1900 } : shape === 'avito' ? { rz: 0, ry: .14, rx: .08, f: 1900 } : { rz: 20, ry: -.18, rx: .06, f: F };
     const host = el.closest('[data-screen-label]') || el.parentElement;
     const capEl = host.querySelector('[data-cap]'), cap = capEl && { lines: [...capEl.querySelectorAll('[data-cap-line]')], plate: capEl.querySelector('[data-cap-plate]') };
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
@@ -40,6 +40,13 @@ export function initParticles(el, shape = 'text') {
       // Leave room for the projecting bar when pointer movement rotates the sign.
       const directSize = Math.min(w, r.height) * .99;
       const direct = shape === 'direct' ? directFigure(directSize) : null;
+      const avitoUnit = Math.min(mw, mh) * .85;
+      const avitoSpheres = shape === 'avito' ? [
+        { x: mw / 2 - avitoUnit * .26, y: mh / 2 - avitoUnit * .25, r: avitoUnit * .15 },
+        { x: mw / 2 + avitoUnit * .21, y: mh / 2 - avitoUnit * .25, r: avitoUnit * .22 },
+        { x: mw / 2 - avitoUnit * .22, y: mh / 2 + avitoUnit * .22, r: avitoUnit * .28 },
+        { x: mw / 2 + avitoUnit * .27, y: mh / 2 + avitoUnit * .29, r: avitoUnit * .16 },
+      ] : [];
       if (shape === 'pyramid') {
         // Tetrahedron in 3D: apex up, triangular base tilted back. Vertices are
         // figure-centred; the mask silhouette is projected with the same resting
@@ -63,6 +70,16 @@ export function initParticles(el, shape = 'text') {
           q.slice(1).forEach(p => mc.lineTo(mw / 2 + p[0], mh / 2 + p[1]));
           mc.closePath(); mc.fill();
         }
+      } else if (shape === 'target') {
+        const targetRadius = Math.min(mw, mh) * .39;
+        mc.beginPath(); mc.arc(mw / 2, mh / 2, targetRadius, 0, Math.PI * 2); mc.fill();
+      } else if (shape === 'spiral') {
+        // The reference is a tall, soft-edged particle ribbon winding through
+        // depth. Its points are generated below instead of rasterizing a mask.
+      } else if (shape === 'avito') {
+        for (const sphere of avitoSpheres) {
+          mc.beginPath(); mc.arc(sphere.x, sphere.y, sphere.r, 0, Math.PI * 2); mc.fill();
+        }
       } else if (!direct) chars.forEach((c, i) => { mc.fillText(c, x, y); mc.strokeText(c, x, y); x += adv[i] + ls + gap; });
       if (!(mw > 0 && mh > 0)) return;
       const d = direct ? null : mc.getImageData(0, 0, mw, mh).data, on = (xx, yy) => xx >= 0 && yy >= 0 && xx < mw && yy < mh && d[(yy * mw + xx) * 4 + 3] > 128;
@@ -72,6 +89,11 @@ export function initParticles(el, shape = 'text') {
         x1 = mw - x0;
         y0 = (mh - directSize * .7) / 2;
         y1 = mh - y0;
+      } else if (shape === 'spiral') {
+        x0 = mw * .12; x1 = mw * .88; y0 = mh * .04; y1 = mh * .96;
+      } else if (shape === 'avito') {
+        x0 = mw / 2 - avitoUnit * .55; x1 = mw / 2 + avitoUnit * .43;
+        y0 = mh / 2 - avitoUnit * .42; y1 = mh / 2 + avitoUnit * .50;
       } else for (let yy = 0; yy < mh; yy += 2) for (let xx = 0; xx < mw; xx += 2) if (on(xx, yy)) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
       const shiftY = Math.max(0, (y1 - pad) - r.height + fs * .02);
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
@@ -80,12 +102,15 @@ export function initParticles(el, shape = 'text') {
       // span-derived pose sat ~70px low of the block centre) and carry the
       // caption along so it stays glued to the pyramid's centre. Mobile keeps
       // the in-column placement of its own stacked row.
-      if (shape === 'pyramid' || direct) {
+      if (shape === 'pyramid' || shape === 'spiral' || shape === 'avito' || direct) {
         if (matchMedia('(min-width:769px)').matches) {
           const dy = H / 2 - ocy;
           ocy = H / 2;
           if (capEl) capEl.style.top = `calc(50% + ${dy.toFixed(1)}px)`;
         } else if (capEl) capEl.style.top = '50%';
+      }
+      if ((shape === 'spiral' || shape === 'avito') && matchMedia('(max-width:768px)').matches) {
+        ocy = r.top - hr.top + r.height / 2;
       }
       base = hr.top + scrollY + ocy + (y1 - y0) / 2; GR = Math.max(x1 - x0, y1 - y0) * .85; P = [];
       const SRC = [], h1 = host.querySelector('h1');
@@ -107,12 +132,12 @@ export function initParticles(el, shape = 'text') {
         for (let yy = 0; yy < H; yy += 3) for (let xx = 0; xx < W; xx += 3) if (sd[(yy * W + xx) * 4 + 3] > 128) SRC.push(xx, yy);
       }
       const ns = SRC.length / 2;
-      const add = (x, y, z, red = false, boost = 0) => {
+      const add = (x, y, z, red = false, boost = 0, alpha = 1) => {
         let sx, sy; if (ns) { const j = (Math.random() * ns | 0) * 2; sx = SRC[j]; sy = SRC[j + 1]; } else { sx = Math.random() * W; sy = Math.random() * H; }
         const j2 = ns ? (Math.random() * ns | 0) * 2 : 0;
       P.push({ hx: x - cx, hy: y - cy, hz: z, red, sx, sy, ex: ns ? SRC[j2] : sx, ey: ns ? SRC[j2 + 1] : sy, dl: Math.random() * .9,
           ax: (Math.random() - .5) * 260, ay: -80 - Math.random() * 220,
-          th: Math.random(), ox: 0, oy: 0, pull: .55 + Math.random() * .4, spr: .05 + Math.random() * .09, sz: (red ? 1.2 + Math.random() * 2.2 : .8 + Math.random() * .8) + boost });
+          th: Math.random(), ox: 0, oy: 0, pull: .55 + Math.random() * .4, spr: .05 + Math.random() * .09, alpha, sz: (red ? 1.2 + Math.random() * 2.2 : .8 + Math.random() * .8) + boost });
       };
       if (direct) {
         for (const [x, y, z, weight] of direct) add(cx + x, cy + y, z, false, weight);
@@ -150,6 +175,125 @@ export function initParticles(el, shape = 'text') {
               add(mw / 2 + px + u[0] * uu + v[0] * vv, mh / 2 + py + u[1] * uu + v[1] * vv, pz + u[2] * uu + v[2] * vv,
                 false, ghost ? .25 : (ridge ? .9 : .6) * bScale);
             }
+          }
+        }
+      } else if (shape === 'spiral') {
+        // Sample a tube perpendicular to the helix tangent. The radial and
+        // binormal vectors span a circular section even at the side bends.
+        const height = Math.min(r.height * .90, w * 1.38);
+        const radius = height * .255;
+        const sweep = 2 * Math.PI * 2.32;
+        const pitch = height / sweep;
+        const tangentLength = Math.hypot(radius, pitch);
+        const count = Math.round(height * 34);
+        for (let i = 0; i < count; i++) {
+          const t = (i + Math.random()) / count;
+          const angle = -.62 + t * sweep;
+          const cos = Math.cos(angle), sin = Math.sin(angle);
+          const end = Math.min(1, t / .105, (1 - t) / .13);
+          const taper = end * end * (3 - 2 * end);
+          if (Math.random() > .12 + .88 * taper) continue;
+
+          const around = Math.random() * 2 * Math.PI;
+          const radial = Math.cos(around), cross = Math.sin(around);
+          const nx = radial * cos - cross * pitch * sin / tangentLength;
+          const ny = -cross * radius / tangentLength;
+          const nz = -radial * sin - cross * pitch * cos / tangentLength;
+          const halo = Math.random() < .035;
+          const shell = halo ? 1 + .22 * Math.random() : .94 + .06 * Math.random();
+          const tube = height * .091 * (.09 + .91 * taper) * shell;
+          const front = (1 + sin) / 2;
+          // Ink on a light background: leave a highlight on the upper shoulder
+          // and darken the lower flank. Keep the far wall from showing through.
+          const facing = -.22 * nx - .32 * ny - .92 * nz;
+          const shadow = Math.max(0, Math.min(1, .56 + .24 * nx + .62 * ny - .14 * nz));
+          const visibleWall = Math.max(.06, Math.min(1, .55 + 2 * facing));
+          const opacity = (.26 + .74 * shadow) * visibleWall * (.64 + .36 * front)
+            * (.2 + .8 * taper) * (halo ? .28 : 1);
+          add(cx + radius * cos + tube * nx, cy + (t - .5) * height + tube * ny,
+            -radius * sin + tube * nz, false, .28 + front * .55 + shadow * .38, opacity);
+        }
+      } else if (shape === 'avito') {
+        // Four transparent point-cloud spheres arranged like the Avito mark.
+        // The particles inherit the surrounding hero colour; this figure adds
+        // geometry only and never paints a backing panel.
+        for (const sphere of avitoSpheres) {
+          const count = Math.round(sphere.r * sphere.r * .075);
+          const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+          for (let i = 0; i < count; i++) {
+            const ny = 1 - 2 * (i + .5) / count;
+            const ring = Math.sqrt(1 - ny * ny);
+            const angle = goldenAngle * i;
+            const nx = Math.cos(angle) * ring, nz = Math.sin(angle) * ring;
+            const light = Math.max(.12, Math.min(1, .36 - nx * .34 + ny * .5 + nz * .72));
+            add(sphere.x + nx * sphere.r, sphere.y + ny * sphere.r, nz * sphere.r,
+              false, .15 + light * .65, .38 + light * .62);
+          }
+        }
+      } else if (shape === 'target') {
+        // A shallow 3D bullseye: dotted face bands, raised circular grooves,
+        // and a particle rim through the depth give the target its volume.
+        const radius = Math.min(mw, mh) * .39;
+        const depth = Math.min(48, radius * .28);
+        const back = -depth * .48;
+        const spacing = mw < 560 ? 5.2 : 4.4;
+        const edgeSoftness = radius * .055;
+        // Deliberately broad empty annuli keep the three filled target zones
+        // visually separate at both desktop and phone particle densities.
+        const zones = [
+          { inner: 0, outer: radius * .20, tier: 1 },
+          { inner: radius * .40, outer: radius * .60, tier: .58 },
+          { inner: radius * .80, outer: radius, tier: 0 },
+        ];
+        for (const zone of zones) {
+          const { inner, outer, tier } = zone;
+          const front = depth * (.08 + .78 * tier);
+          const rear = back + depth * .12 * (1 - tier);
+          for (let rr = inner + spacing * .5; rr < outer; rr += spacing) {
+            const count = Math.max(12, Math.round(Math.PI * 2 * rr / spacing));
+            for (let i = 0; i < count; i++) {
+              const a = (i / count) * Math.PI * 2;
+              const jitter = (Math.random() - .5) * spacing * (rr > outer - edgeSoftness ? 1.5 : .4);
+              const r = Math.max(inner, Math.min(outer, rr + jitter));
+              const innerFade = inner === 0 ? 1 : Math.max(0, Math.min(1, (rr - inner) / edgeSoftness));
+              const outerFade = Math.max(0, Math.min(1, (outer - rr) / edgeSoftness));
+              const fade = Math.min(innerFade, outerFade);
+              if (fade < 1 && Math.random() > .16 + fade * .84) continue;
+              const alpha = .48 + fade * .52 * (.9 + Math.random() * .1);
+              add(cx + Math.cos(a) * r, cy + Math.sin(a) * r, front, false, .45 + fade * .3, alpha);
+            }
+          }
+
+          // Sparse, softly jittered side walls make each ring a separate
+          // shallow tier, with the bullseye raised furthest toward the viewer.
+          for (const edgeRadius of [inner, outer]) {
+            if (edgeRadius <= 0) continue;
+            const count = Math.max(40, Math.round(Math.PI * 2 * edgeRadius / spacing));
+            const wallSteps = Math.max(3, Math.round((front - rear) / spacing));
+            for (let i = 0; i < count; i++) {
+              if (Math.random() < .42) continue;
+              const a = (i / count) * Math.PI * 2;
+              const r = edgeRadius + (Math.random() - .5) * spacing * 1.15;
+              for (let zi = 0; zi <= wallSteps; zi++) {
+                if (zi > 0 && zi < wallSteps && Math.random() < .48) continue;
+                const z = rear + (front - rear) * zi / wallSteps;
+                const alpha = .12 + .42 * Math.sin(Math.PI * zi / wallSteps) + Math.random() * .16;
+                add(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z, false, .08, alpha);
+              }
+            }
+          }
+        }
+        const outerFront = depth * .08;
+        const rimSteps = Math.max(8, Math.round((outerFront - back) / spacing));
+        const rimPoints = Math.max(48, Math.round(Math.PI * 2 * radius / spacing));
+        for (let zIndex = 0; zIndex <= rimSteps; zIndex++) {
+          const z = back + (outerFront - back) * zIndex / rimSteps;
+          for (let i = 0; i < rimPoints; i++) {
+            if (Math.random() < (zIndex === 0 || zIndex === rimSteps ? .52 : .72)) continue;
+            const a = (i / rimPoints) * Math.PI * 2;
+            const r = radius + (Math.random() - .5) * spacing * 1.2;
+            const edgeAlpha = .08 + .42 * Math.abs(zIndex / rimSteps - .5) * 2 + Math.random() * .12;
+            add(cx + Math.cos(a) * r, cy + Math.sin(a) * r, z, false, .04, edgeAlpha);
           }
         }
       } else {
@@ -225,8 +369,8 @@ export function initParticles(el, shape = 'text') {
           if (ex * ex + ey * ey < .01) { q.ox = tx; q.oy = ty; } else { q.ox += ex * q.spr; q.oy += ey * q.spr; moving = true; }
           px2 += q.ox; py2 += q.oy;
         }
-        const l0 = Math.max(.22, Math.min(1, .8 - z1 * iDep)), fr = se > 0 ? Math.min(it, 1 - se) : it, light = l0 + (1 - l0) * (1 - fr) * (1 - fr), s2 = q.sz * k;
-        BX[i] = px2 - s2 / 2; BY[i] = py2 - s2 / 2; BS[i] = s2; BB[i] = Math.min(NB - 1, a * light * NB | 0);
+        const l0 = Math.max(.22, Math.min(1, .8 - z1 * iDep)), fr = se > 0 ? Math.min(it, 1 - se) : it, light = shape === 'target' ? 1 : l0 + (1 - l0) * (1 - fr) * (1 - fr), s2 = q.sz * k;
+        BX[i] = px2 - s2 / 2; BY[i] = py2 - s2 / 2; BS[i] = s2; BB[i] = Math.min(NB - 1, a * light * q.alpha * NB | 0);
       }
       for (let b = 0; b < NB; b++) {
         for (const red of [false]) {

@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceHero from '../../components/blocks/ServiceHero.astro';
+import BusinessTasks from '../../components/blocks/BusinessTasks.astro';
+import DirectionRows from '../../components/blocks/DirectionRows.astro';
+import ProcessCards from '../../components/blocks/ProcessCards.astro';
+import StageTimeline from '../../components/blocks/StageTimeline.astro';
+import Metrics from '../../components/blocks/Metrics.astro';
+import ServiceDecisionMatrix from '../../components/blocks/ServiceDecisionMatrix.astro';
+import ExpertContactForm from '../../components/blocks/ExpertContactForm.astro';
+import PackagePricing from '../../components/blocks/PackagePricing.astro';
+import Faq from '../../components/blocks/Faq.astro';
+import Contacts from '../../components/home/Contacts.astro';
+import { avitoHero, avitoFit, avitoSteps, avitoWork, avitoMetrics, avitoPricing, avitoFaq } from '../../data/avito-advertising';
+import '../../styles/global.css';
+import '../../styles/performance.css';
+
+const title = 'Продвижение на Авито для бизнеса — Простор';
+const description = 'Оформляем и развиваем профиль и объявления на Авито, настраиваем продвижение и помогаем оценивать обращения. Для услуг, недвижимости, товаров и локальных категорий.';
+---
+<BaseLayout {title} {description}>
+  <main class="performance-page avito-page">
+    <ServiceHero {...avitoHero} sections={['Кому подходит', 'Подход', 'Что входит', 'Метрики', 'Кейсы', 'Стоимость', 'Смежные направления', 'FAQ', 'Контакты']}>
+      <nav slot="breadcrumbs" class="avito-breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a><span aria-hidden="true">/</span>
+        <a href="/services/performance-marketing/">Performance-маркетинг</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Реклама на Авито</span>
+      </nav>
+    </ServiceHero>
+
+    <BusinessTasks
+      id="fit"
+      navLabel="Кому подходит"
+      items={avitoFit}
+      lead="Оцениваем, ищут ли ваше предложение на площадке и как пользователь сможет перейти от объявления к обращению."
+      caption="Проверим, подходит ли Авито вашей задаче."
+      cta={{ label: 'Обсудить продвижение', href: '#contacts' }}
+    >
+      <span slot="heading">Кому и для каких задач <span>подходит Авито</span></span>
+    </BusinessTasks>
+
+    <section class="avito-not-fit" aria-labelledby="avito-not-fit-title">
+      <div>
+        <p class="avito-kicker">Сначала проверяем задачу</p>
+        <h2 id="avito-not-fit-title">Когда Авито может <span>не быть приоритетом</span></h2>
+      </div>
+      <div class="avito-not-fit__copy">
+        <p>Если аудитория не ищет предложение на площадке, товар или услуга не подходят для формата объявлений, а бизнесу важнее другой канал, сначала рассмотрим контекстную рекламу, SEO или другой подходящий инструмент.</p>
+        <p>Если пока нет понятного предложения, качественных материалов или способа обрабатывать обращения, не будем создавать объявления «для галочки».</p>
+        <a href="#contacts">Обсудить, подходит ли канал <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="pm-section avito-approach" id="approach" data-page-nav="Подход" aria-labelledby="avito-approach-title">
+      <div class="pm-section__title-row section-heading-pair">
+        <h2 class="page-display-heading section-heading-pair__title" id="avito-approach-title">От диагностики <span>до корректировки</span></h2>
+        <p class="pm-section__lead section-heading-pair__subtitle">Авито — это последовательная работа с профилем, объявлениями, продвижением и обращениями. Сначала разбираем ситуацию, затем улучшаем подачу и оцениваем динамику.</p>
+      </div>
+      <ProcessCards items={avitoSteps} inset={false} />
+    </section>
+
+    <StageTimeline id="work" navLabel="Что входит" items={avitoWork}>
+      <span slot="heading">Что делаем <span>от аудита до аналитики</span></span>
+      <span slot="description">Полный состав, количество объявлений, число правок и исключения фиксируем в предложении. Разработка сайта, сложный видеопродакшн, отдельные интеграции и регулярное ведение сообществ оцениваются отдельно.</span>
+    </StageTimeline>
+
+    <Metrics items={avitoMetrics}>
+      <span slot="heading">Согласовываем, <span>как учитывать обращения</span></span>
+      <span slot="description">Просмотры показывают интерес к объявлению, контакты и обращения помогают оценить следующий шаг. Продажи связываем с рекламой только при наличии корректных данных о сделках.</span>
+      <ServiceDecisionMatrix slot="content" items={avitoMetrics} ariaLabel="Как учитываем обращения на Авито" />
+      <p slot="foot" class="pm-metrics__foot">Агентство отвечает за согласованные работы по профилю, объявлениям и продвижению. Условия продукта, работа сайта и отдела продаж обсуждаются совместно.</p>
+    </Metrics>
+
+    <div id="cases" data-page-nav="Кейсы">
+      <ExpertContactForm id="avito-cases">
+        <span slot="heading">Кейсы по Авито <span>обсудим на встрече</span></span>
+      </ExpertContactForm>
+    </div>
+
+    <PackagePricing items={avitoPricing} note="Стоимость работ агентства приведена по действующей тарифной сетке. Расходы на продвижение и дополнительные работы — сложный дизайн, видеоматериалы, посадочная страница или интеграции — согласуются отдельно. Состав пакета уточняется перед запуском.">
+      <span slot="heading">Сколько стоит <span>продвижение на Авито</span></span>
+      <span slot="description">Подбираем пакет по объёму объявлений и составу работ. Рекламные расходы не включены в оплату агентства.</span>
+    </PackagePricing>
+
+    <section class="avito-related" id="related" data-page-nav="Смежные направления" aria-labelledby="avito-related-title">
+      <div class="pm-section__title-row section-heading-pair">
+        <h2 class="page-display-heading section-heading-pair__title" id="avito-related-title">Сравним Авито <span>с другими каналами</span></h2>
+        <p class="pm-section__lead section-heading-pair__subtitle">Выбор зависит от спроса, продукта и того, где аудитория готова продолжить разговор.</p>
+      </div>
+      <DirectionRows items={[
+        { title: 'Контекстная реклама', href: '/services/kontekstnaya-reklama/', description: 'Для быстрых переходов и прямых обращений через поиск и рекламные сети.', badge: 'Сформированный спрос' },
+        { title: 'Таргетированная реклама', href: '/services/targetirovannaya-reklama/', description: 'Для контакта с выбранной аудиторией в социальных сетях и мессенджерах.' },
+      ]} />
+    </section>
+
+    <Faq items={avitoFaq} id="faq">
+      <span slot="heading">Вопросы о продвижении на Авито</span>
+      <span slot="description">Обсудим площадку, доступные данные и подходящий объём работ до старта.</span>
+    </Faq>
+
+    <Contacts serviceRequest scenarioOptions={['Запуск', 'Ведение', 'Аудит', 'Пока не определились']} submitLabel="Рассчитать запуск">
+      <span slot="heading">Обсудим продвижение <span>на Авито</span></span>
+      <span slot="description">Расскажите о продукте и задаче. Уточним исходные данные и определим, что нужно для оценки запуска или работы с текущими кампаниями.</span>
+    </Contacts>
+  </main>
+</BaseLayout>
+<script>
+  import '../../scripts/home';
+</script>
+
+<style is:global>
+.avito-page{background:#E9EBEF;color:#0F0F0F}
+.avito-page #metrics{background:transparent;color:#0F0F0F}
+.avito-page #metrics .section-heading-pair__subtitle{color:rgba(15,15,15,.72)!important}
+.avito-page #metrics .service-decision-matrix__row::before,.avito-page #metrics .service-decision-matrix__row::after{background:rgba(15,15,15,.2)}
+.avito-page #metrics .service-decision-matrix__index{color:#FA001E}
+.avito-page #metrics .service-decision-matrix__question h3{color:#0F0F0F}
+.avito-page #metrics .service-decision-matrix__answer p{color:rgba(15,15,15,.76)!important}
+.avito-page #metrics .pm-metrics__foot{color:rgba(15,15,15,.72)}
+.avito-breadcrumbs{position:absolute;z-index:6;top:112px;left:var(--gutter);display:flex;align-items:center;gap:12px;font:var(--type-meta);color:rgba(15,15,15,.58)}
+.avito-breadcrumbs a{color:inherit;transition:color .2s}.avito-breadcrumbs a:hover{color:#FA001E}.avito-breadcrumbs [aria-current]{color:#0F0F0F}
+.avito-work-card__index{font:var(--type-label);color:#BD0000}
+.avito-not-fit{padding:var(--section-space-y) var(--gutter);background:#0F0F0F;color:#E9EBEF;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.8fr);gap:clamp(48px,9vw,140px);align-items:start}
+.avito-page .avito-kicker{margin:0 0 20px;font:var(--type-meta);letter-spacing:.12em;text-transform:uppercase;color:#FA001E}
+.avito-not-fit h2{max-width:800px;margin:0;font:var(--type-h2);text-transform:uppercase}.avito-not-fit h2 span{color:#FA001E}
+.avito-not-fit__copy>p{margin:0 0 18px;font:var(--type-body);color:rgba(233,235,239,.76)}
+.avito-not-fit__copy>a{margin-top:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:70px;padding:0 26px;border:1px solid rgba(233,235,239,.4);color:#E9EBEF;font:var(--type-button);letter-spacing:.1em;text-transform:uppercase;background-image:linear-gradient(0deg,#E9EBEF 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s}
+.avito-not-fit__copy>a:hover{background-position:0 100%;color:#0F0F0F;border-color:#E9EBEF}
+.avito-approach .process-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.avito-related{padding:var(--section-space-y) 0}.avito-related .pm-section__title-row{padding-inline:var(--gutter)}.avito-related .direction-row{margin-top:0}.avito-related .direction-row__heading{width:max-content;max-width:100%}.avito-related .direction-row__heading .service-title--row{min-width:0}
+.avito-page #contacts .contacts-form__title span{color:#E9EBEF!important}
+@media(max-width:1050px){.avito-approach .process-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){.avito-breadcrumbs{top:90px}.avito-not-fit{grid-template-columns:1fr;gap:34px}}
+@media(max-width:680px){.avito-breadcrumbs{position:relative;top:auto;left:auto;padding:18px 21px 0;gap:7px;flex-wrap:wrap}.avito-not-fit{padding:var(--section-space-y) 21px}.avito-approach .process-cards{grid-template-columns:1fr}.avito-approach .process-card{min-height:300px}}
+</style>

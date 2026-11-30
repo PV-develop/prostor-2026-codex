@@ -1,0 +1,49 @@
+---
+interface Package {
+  name: string;
+  budget: string;
+  price: string;
+  detail: string;
+}
+
+interface Props {
+  items: Package[];
+  note: string;
+  id?: string;
+}
+
+const { items, note, id = 'pricing' } = Astro.props;
+---
+<section class="pm-section contextual-pricing" id={id} data-page-nav="Стоимость" aria-labelledby={`${id}-title`}>
+  <div class="pm-section__title-row section-heading-pair">
+    <h2 class="page-display-heading section-heading-pair__title" id={`${id}-title`}><slot name="heading">Пакеты и стоимость</slot></h2>
+    <p class="pm-section__lead section-heading-pair__subtitle"><slot name="description">Подберём состав работ и рекламный бюджет под задачу проекта.</slot></p>
+  </div>
+  <div class="contextual-package-grid" style={`--package-count:${items.length}`}>
+    {items.map((item, index) => <article class:list={['contextual-package', index === items.length - 1 && 'contextual-package--featured']}>
+      <h3>{item.name}</h3>
+      <p class="contextual-package__budget">{item.budget}</p>
+      <p class="contextual-package__price">{item.price}</p>
+      <p class="contextual-package__detail">{item.detail}</p>
+      <a class="contextual-package__cta" href="#contacts">Рассчитать пакет <span>→</span></a>
+    </article>)}
+  </div>
+  <p class="contextual-note">{note}</p>
+</section>
+
+<style is:global>
+.contextual-pricing{background:#0F0F0F;color:#E9EBEF}
+.contextual-pricing .section-heading-pair__subtitle{color:rgba(233,235,239,.72)}
+.contextual-package-grid{display:grid;grid-template-columns:repeat(var(--package-count,4),minmax(0,1fr));gap:2px}
+.contextual-package{display:flex;flex-direction:column;min-width:0;padding:24px;background:#202122;color:#E9EBEF}
+.contextual-package--featured{background:#BD0000}
+.contextual-package h3{margin:0 0 8px;font:var(--type-h3);font-stretch:25%;text-transform:uppercase}
+.contextual-package__budget{min-height:42px;margin:0;font:var(--type-body-small);color:rgba(233,235,239,.72)}
+#pricing .contextual-package .contextual-package__price{margin:22px 0;font-family:var(--font-display);font-size:clamp(24px,2.4vw,36px);font-weight:700;line-height:1.02;font-stretch:25%;color:#fff}
+.contextual-package__detail{margin:0 0 28px;font:var(--type-body-small);color:rgba(233,235,239,.78)}
+.contextual-package__cta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:16px 20px;border:1px solid #E9EBEF;background-image:linear-gradient(0deg,#E9EBEF 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;color:#E9EBEF;font:var(--type-button);letter-spacing:.08em;text-transform:uppercase;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s}
+.contextual-package__cta:hover{background-position:0 100%;color:#0F0F0F}
+.contextual-pricing .contextual-note{max-width:920px;margin:24px 0 0;font:var(--type-body-small);color:rgba(233,235,239,.62)}
+@media(max-width:1000px){.contextual-package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.contextual-package-grid{grid-template-columns:1fr}.contextual-package{padding:22px}.contextual-package h3{margin-top:20px}.contextual-package__budget{min-height:0}}
+</style>

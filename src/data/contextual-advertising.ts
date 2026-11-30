@@ -36,11 +36,11 @@ export const resultMetrics = [
   { title: 'Продажи и экономика', description: 'Заказы, выручка, ДРР и ROMI — при наличии необходимых данных и согласованной методики.' },
 ];
 
-export const collaborationFormats = [
-  { title: 'Настройка и запуск', description: 'Для подготовки и запуска кампаний. Состав работ и порядок передачи фиксируем до начала проекта.' },
-  { title: 'Ведение', description: 'Для регулярного анализа, изменений, тестов и отчётности по согласованному плану.' },
-  { title: 'Аудит', description: 'Для проверки действующих кампаний и аналитики с выводами и рекомендациями по итогам.' },
-  { title: 'Перезапуск', description: 'После диагностики согласуем, что нужно: исправить настройку, пересобрать кампании или перейти к ведению.' },
+export const contextualServices = [
+  { title: 'Performance-маркетинг', href: '/services/performance-marketing/', description: 'Объединяем рекламные каналы, аналитику и цели бизнеса в общий план привлечения.', tags: 'Стратегия · каналы · аналитика' },
+  { title: 'Таргетированная реклама', href: '/services/targetirovannaya-reklama/', description: 'Настраиваем продвижение в VK, MAX и Telegram под аудитории и задачи проекта.', tags: 'VK · MAX · Telegram' },
+  { title: 'SEO-продвижение', href: '/services/seo-prodvizhenie/', description: 'Помогаем привлекать органический трафик и развивать видимость сайта в поиске.', tags: 'Поиск · контент · рост' },
+  { title: 'SEO интернет-магазинов', href: '/services/seo-internet-magazinov/', description: 'Работаем с каталогом, страницами товаров и технической основой магазина.', tags: 'Каталог · товары · техническое SEO' },
 ];
 
 export const deliveryStages = [

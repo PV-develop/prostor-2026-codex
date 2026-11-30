@@ -1,23 +1,27 @@
 ---
 import '../../styles/performance.css';
 interface Props {
-  items: { title: string; description: string }[];
+  items: { title: string; description: string; note?: string }[];
   id?: string;
+  navLabel?: string;
+  reverse?: boolean;
+  lead?: string;
   photo?: { src: string; alt: string };
   caption?: string | null;
   cta?: { label: string; href: string } | null;
 }
 const {
-  items: tasks, id = 'tasks',
+  items: tasks, id = 'tasks', navLabel = 'Задачи', reverse = false, lead,
   photo = { src: '/src/chips/performance-team.jpg', alt: 'Специалисты агентства Простор' },
   caption = 'Получить консультацию по моей задаче',
   cta = { label: 'Обсудить рост', href: '#expert' },
 } = Astro.props;
 const titleId = `pm-${id}-title`;
 ---
-<section class="pm-section pm-tasks" id={id} data-page-nav="Задачи" aria-labelledby={titleId}>
+<section class:list={['pm-section', 'pm-tasks', reverse && 'pm-tasks--reverse']} id={id} data-page-nav={navLabel} aria-labelledby={titleId}>
   <div class="pm-section__intro section-heading-pair">
     <h2 class="page-display-heading section-heading-pair__title" id={titleId}><slot name="heading">Когда нужна работа с <span lang="en">performance</span></slot></h2>
+    {lead && <p class="pm-section__lead section-heading-pair__subtitle">{lead}</p>}
   </div>
   <div class="pm-tasks__split">
     <div class="pm-tasks__aside">
@@ -29,6 +33,6 @@ const titleId = `pm-${id}-title`;
         </div>}
       </div>
     </div>
-    <div class="pm-task-list">{tasks.map((item) => <article class="pm-task-row"><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+    <div class="pm-task-list">{tasks.map((item) => <article class="pm-task-row"><h3>{item.title}</h3><p>{item.description}</p>{item.note && <p class="pm-task-row__note"><b>Что потребуется</b>{item.note}</p>}</article>)}</div>
   </div>
 </section>

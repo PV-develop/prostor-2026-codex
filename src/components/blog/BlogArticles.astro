@@ -1,13 +1,13 @@
 ---
 export interface BlogPost { image: string; date: string; title: string; description: string; section: string; href?: string; }
-interface Props { heading: string; posts: readonly BlogPost[]; allLabel?: string; allHref?: string; }
+interface Props { heading: string; posts: readonly BlogPost[]; allLabel?: string; allHref?: string | null; }
 const { heading, posts, allLabel = 'Читать все записи', allHref = '#' } = Astro.props;
 const [featured, ...rest] = posts.slice(0, 3);
 ---
 <div class="blog-articles">
   <div class="blog-articles__head">
     <h2 class="blog-articles__heading">{heading}</h2>
-    <a class="blog-articles__all" href={allHref}>{allLabel}<span>→</span></a>
+    {allHref && <a class="blog-articles__all" href={allHref}>{allLabel}<span>→</span></a>}
   </div>
   <div class="blog-articles__grid">
     {featured && <a class="blog-featured" href={featured.href ?? '#'}>
