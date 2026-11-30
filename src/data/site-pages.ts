@@ -33,6 +33,8 @@ export const sitePages: SitePage[] = [
   {
     id: 'performance', title: 'Performance-маркетинг', href: '/services/performance-marketing/',
     kind: 'service', menuGroup: 'promotion', homeDirection: true,
+    description: 'Привлекаем целевые обращения с помощью рекламы и управляем стоимостью привлечения.',
+    tags: 'Контекст · Таргет · Авито',
   },
   {
     id: 'contextual-advertising', title: 'Контекстная реклама', href: '/services/kontekstnaya-reklama/',
@@ -43,6 +45,8 @@ export const sitePages: SitePage[] = [
   {
     id: 'seo', title: 'SEO-продвижение', href: '/services/seo-prodvizhenie/',
     kind: 'service', menuGroup: 'promotion', homeDirection: true,
+    description: 'Развиваем видимость сайта в поиске и привлекаем тех, кто уже ищет ваши товары и услуги.',
+    tags: 'Яндекс · Google · Зарубеж',
   },
   {
     id: 'seo-internet-store', title: 'SEO для интернет-магазинов', href: '/services/seo-internet-magazinov/',
@@ -84,6 +88,18 @@ export function pageHref(id: PageId): string {
 
 export function menuPages(group: NonNullable<SitePage['menuGroup']>): SitePage[] {
   return sitePages.filter((page) => page.menuGroup === group);
+}
+
+export function homeDirectionPages(): Required<Pick<SitePage, 'id' | 'title' | 'href' | 'description' | 'tags'>>[] {
+  return sitePages
+    .filter((page) => page.kind === 'service' && page.homeDirection && page.description && page.tags)
+    .map((page) => ({
+      id: page.id,
+      title: page.title,
+      href: page.href,
+      description: page.description!,
+      tags: page.tags!,
+    }));
 }
 
 export function childServicePages(parent: PageId): Required<Pick<SitePage, 'id' | 'title' | 'href' | 'description' | 'tags'>>[] {

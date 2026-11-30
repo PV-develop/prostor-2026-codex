@@ -4,6 +4,7 @@ import DirectionRows from '../blocks/DirectionRows.astro';
 import PackagePricing from '../blocks/PackagePricing.astro';
 import StageTimeline from '../blocks/StageTimeline.astro';
 import BusinessTasks from '../blocks/BusinessTasks.astro';
+import { childServicePages } from '../../data/site-pages';
 import '../../styles/performance.css';
 interface Props {
   approach: { title: string; description: string }[];
@@ -14,6 +15,12 @@ interface Props {
   notFor: string;
 }
 const { approach, work, metrics, pricing, directions, notFor } = Astro.props;
+const relatedPages = childServicePages('seo').map(page => ({
+  title: page.title,
+  href: page.href,
+  description: page.description,
+  tags: page.tags,
+}));
 ---
 <section class="seo-hub-details" aria-label="Подход, состав и оценка SEO-продвижения">
   <section class="pm-section seo-hub-section" id="approach" data-page-nav="Подход" aria-labelledby="seo-approach-title">
@@ -50,7 +57,7 @@ const { approach, work, metrics, pricing, directions, notFor } = Astro.props;
       </div>
     </div>
     <div class="seo-directions__rows" style="margin-top:var(--section-content-gap);border-top:1px solid #C2C5CA">
-      <DirectionRows items={directions.map(item => ({ title: item.title, href: item.href, description: item.description, tags: item.label }))} />
+      <DirectionRows items={[...directions.map(item => ({ title: item.title, href: item.href, description: item.description, tags: item.label })), ...relatedPages]} />
     </div>
     <aside class="seo-not-for"><h3>Когда SEO может быть не в приоритете</h3><p>{notFor}</p><a class="seo-not-for__cta" href="#contacts">Обсудить, подходит ли SEO <span aria-hidden="true">↗</span></a></aside>
   </section>
