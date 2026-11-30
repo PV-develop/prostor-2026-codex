@@ -12,7 +12,7 @@ const { items } = Astro.props;
   </div>
 ))}
 <style>
-  .direction-row { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr) 56px; column-gap:24px; align-items:center; padding:36px var(--gutter); border-bottom:1px solid #C2C5CA }
+  .direction-row { display:grid; column-gap:24px; align-items:center; padding:36px var(--gutter); border-bottom:1px solid #C2C5CA }
   .direction-row:has(.direction-row__arrow[href]) { background-image:linear-gradient(0deg,var(--color-ink) 50%,transparent 50%); background-size:100% 201%; background-position:0 0; background-repeat:no-repeat; transition:background-position .6s cubic-bezier(.7,0,.2,1),color .4s }
   .direction-row:has(.direction-row__arrow[href]):hover { background-position:0 100%; color:var(--color-paper) }
   .direction-row__heading { display:flex; min-width:0; flex-direction:row-reverse; justify-content:flex-end; align-items:flex-start; gap:14px }
