@@ -8,5 +8,4 @@ label: "PERFORMANCE"
 sector: "B2B · Юристы"
 value: 400
 metric: "Обращений за 6 месяцев"
-href: "#"
 ---

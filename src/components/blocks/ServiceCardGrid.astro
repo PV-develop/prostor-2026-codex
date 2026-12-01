@@ -1,22 +1,38 @@
 ---
-export interface ServiceCard { title: string; description: string; label?: string; detail?: string; icon?: string; }
-interface Props { items: ServiceCard[]; }
-const { items } = Astro.props;
+export interface ServiceCard { title: string; description: string; label?: string; detail?: string; icon?: string; note?: string; cta?: { label: string; href: string }; }
+interface Props { items: ServiceCard[]; featured?: { title: string; description: string; label?: string; cta?: { label: string; href: string } } }
+const { items, featured } = Astro.props;
 ---
 <div class="service-card-grid">
   {items.map((item, index) => <article class="service-card" data-reveal style={`transition-delay:${index * 90}ms`}>
     {item.icon
-      ? <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<rect x="1.5" y="1.5" width="45" height="45" style="stroke:var(--color-red,#FA001E)"/><g transform="translate(6 6) scale(.75)" stroke-width="2.7">${item.icon}</g>`} /></span>
+      ? <span class="service-card__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={`<rect x="1.5" y="1.5" width="45" height="45" style="stroke:var(--color-red)"/><g transform="translate(6 6) scale(.75)" stroke-width="2.7">${item.icon}</g>`} /></span>
       : <span class="service-card__number">{String(index + 1).padStart(2, '0')}</span>}
     <h3 class="service-title">{item.title}</h3>
     <p class="service-card__description">{item.description}</p>
+    {item.note && <p class="service-card__note">{item.note}</p>}
     {item.detail && <div class="service-card__detail"><span>{item.label}</span><p>{item.detail}</p></div>}
+  {item.cta && <a class="library-cta" href={item.cta.href}>{item.cta.label}<span aria-hidden="true">→</span></a>}
   </article>)}
 </div>
+{featured && <aside class="service-card-featured"><div>{featured.label && <p class="service-card-featured__label">{featured.label}</p>}<h3>{featured.title}</h3></div><p>{featured.description}</p>{featured.cta && <a class="library-cta" href={featured.cta.href}>{featured.cta.label}<span aria-hidden="true">→</span></a>}</aside>}
 <style is:global>
-.service-card-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.service-card{position:relative;background:var(--color-card,#F4F5F7);min-width:0;min-height:290px;padding:24px 20px 22px;display:flex;flex-direction:column;box-sizing:border-box;border-top:2px solid var(--color-ink,#0F0F0F);transition:background-color .25s,border-color .25s}.service-card:hover{border-color:var(--color-red,#FA001E);background:#fff}.service-card__number{font:700 clamp(58px,5vw,78px)/.82 var(--font-display,Steelfish),sans-serif;color:var(--color-ink,#0F0F0F);letter-spacing:-.02em}/* Icons temporarily hidden; when restoring, also bring back the h3 top margin. */
-.service-card__icon{display:none}.service-card h3{margin:0 0 14px;font:var(--type-h3);text-wrap:balance}.service-card__description{margin:0 0 16px;font:var(--type-body);color:rgba(15,15,15,.72)}.service-card__detail{margin-top:auto;padding-top:16px;border-top:1px solid rgba(15,15,15,.18)}.service-card__detail>span{font:500 9px var(--font-mono,'JetBrains Mono',monospace);text-transform:uppercase;letter-spacing:.09em;color:var(--color-red-deep,#BD0000)}.service-card__detail p{font:var(--type-body-small);margin:8px 0 0}
+.service-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.service-card{position:relative;background:var(--color-card);min-width:0;min-height:290px;padding:24px 20px 22px;display:flex;flex-direction:column;box-sizing:border-box;border-top:2px solid var(--color-ink);transition:background-color .25s,border-color .25s}.service-card:hover{border-color:var(--color-red);background:#fff}.service-card__number{font:700 clamp(58px,5vw,78px)/.82 var(--font-display,Steelfish),sans-serif;color:var(--color-ink);letter-spacing:-.02em}/* Icons temporarily hidden; when restoring, also bring back the h3 top margin. */
+.service-card__icon{display:none}.service-card h3{margin:0 0 14px;font:var(--type-h3);text-wrap:balance}.service-card__description{margin:0 0 16px;font:var(--type-body);color:rgba(15,15,15,.72)}.service-card__detail{margin-top:auto;padding-top:16px;border-top:1px solid rgba(15,15,15,.18)}.service-card__detail>span{font:500 9px var(--font-mono,'JetBrains Mono',monospace);text-transform:uppercase;letter-spacing:.09em;color:var(--color-red-deep)}.service-card__detail p{font:var(--type-body-small);margin:8px 0 0}
 @media(max-width:1050px){.service-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.service-card{min-height:260px}}
 @media(max-width:650px){.service-card-grid{grid-template-columns:1fr 1fr;gap:8px}.service-card{min-height:230px;padding:18px 15px}.service-card h3{margin-top:24px}.service-card__description{font:var(--type-body)}.service-card__detail p{font-size:12px}}
 @media(max-width:430px){.service-card-grid{grid-template-columns:1fr}.service-card{min-height:210px}.service-card__description{max-width:360px}}
+
+.service-card-grid:has(>.service-card:only-child){grid-template-columns:minmax(0,1fr)}
+</style>
+
+<style>
+.service-card__note{font:var(--type-body-small);color:var(--color-note);margin:0 0 var(--space-6)}
+.service-card .library-cta{margin-top:auto;width:100%}
+.service-card-featured{display:grid;grid-template-columns:var(--guide-columns);column-gap:var(--guide-gap);row-gap:var(--space-6);align-items:center;padding:var(--space-8);margin-top:var(--space-3);background:var(--color-ink);color:var(--color-paper)}
+.service-card-featured h3{margin:0}
+.service-card-featured p{margin:0;font:var(--type-body)}
+.service-card-featured__label{color:var(--color-red);font:var(--type-meta);text-transform:uppercase}
+.service-card-featured .library-cta{grid-column:2}
+@media(max-width:1000px){.service-card-featured{grid-template-columns:1fr}.service-card-featured .library-cta{grid-column:1}}
 </style>

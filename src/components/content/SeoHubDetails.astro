@@ -1,78 +1,10 @@
 ---
-import ServiceDecisionMatrix from '../blocks/ServiceDecisionMatrix.astro';
-import DirectionRows from '../blocks/DirectionRows.astro';
-import PackagePricing from '../blocks/PackagePricing.astro';
-import StageTimeline from '../blocks/StageTimeline.astro';
-import BusinessTasks from '../blocks/BusinessTasks.astro';
-import { childServicePages } from '../../data/site-pages';
-import '../../styles/performance.css';
-interface Props {
-  approach: { title: string; description: string }[];
-  work: { title: string; description: string; short: string; phase: string; image: string; label?: string; detail?: string }[];
-  metrics: { title: string; description: string; required: string }[];
-  pricing: { name: string; budget: string; price: string; description: string }[];
-  directions: { label: string; title: string; description: string; href: string }[];
-  notFor: string;
-}
-const { approach, work, metrics, pricing, directions, notFor } = Astro.props;
-const relatedPages = childServicePages('seo').map(page => ({
-  title: page.title,
-  href: page.href,
-  description: page.description,
-  tags: page.tags,
-}));
+import type { ContentBlock } from '../../content/schema';
+import { seoHubBlocks } from '../../content/seo-hub';
+import PageBlocks from './PageBlocks.astro';
+interface Props extends Omit<Extract<ContentBlock, { type: 'seo-hub' }>, 'type'> {}
+const blocks = seoHubBlocks({ type: 'seo-hub', ...Astro.props });
 ---
-<section class="seo-hub-details" aria-label="Подход, состав и оценка SEO-продвижения">
-  <section class="pm-section seo-hub-section" id="approach" data-page-nav="Подход" aria-labelledby="seo-approach-title">
-    <div class="pm-section__title-row section-heading-pair">
-      <h2 class="page-display-heading section-heading-pair__title" id="seo-approach-title">Как строится работа <span>и что видит клиент</span></h2>
-      <p class="pm-section__lead section-heading-pair__subtitle">SEO — последовательная работа с сайтом, контентом и аналитикой. До начала фиксируем приоритеты, зоны ответственности и формат отчётности.</p>
-    </div>
-    <ServiceDecisionMatrix items={approach} />
-  </section>
-
-  <StageTimeline id="work" navLabel="Состав работ" items={work}>
-    <span slot="heading">Что делаем <span>от аудита до аналитики</span></span>
-    <span slot="description">Объём работ, количество страниц и исключения согласуем в предложении. Внутри месяца приоритеты могут меняться по данным и результатам внедрений.</span>
-  </StageTimeline>
-
-  <BusinessTasks id="measurement" navLabel="Показатели" reverse lead="Позиции и трафик помогают оценить видимость. Для связи SEO с обращениями и продажами нужны корректные цели и данные. Агентство отвечает за согласованные работы; ограничения сайта и обработки заявок фиксируем и обсуждаем совместно."
-    items={metrics.map(item => ({ title: item.title, description: item.description, note: item.required }))}
-    photo={{ src: '/src/chips/analytics-dashboard-reference.jpg', alt: 'Пример панели с показателями SEO-продвижения' }}
-    caption="Видимость · трафик · обращения"
-    cta={{ label: 'Согласовать показатели', href: '#contacts' }}>
-    <span slot="heading">Согласовываем <span>то, что считаем результатом</span></span>
-  </BusinessTasks>
-
-  <PackagePricing id="pricing" items={pricing.map(item => ({ name: item.name, budget: item.budget, price: item.price, detail: item.description }))}
-    note="Во всех пакетах есть исправление технических ошибок, ежедневная онлайн-отчётность и ежемесячный отчёт со встречей. Работу агентства показываем отдельно от дополнительных задач по контенту, дизайну, разработке и интеграциям; состав, период и обязательные платежи уточняем в предложении.">
-    <span slot="heading">Сколько стоит <span>SEO-продвижение</span></span>
-    <span slot="description">Подберём пакет по объёму задач и состоянию сайта. Стоимость дополнительных работ согласуем отдельно.</span>
-  </PackagePricing>
-
-  <section class="pm-section seo-hub-section" id="directions" data-page-nav="Направления" aria-label="Направления SEO-продвижения">
-    <div class="pm-toolkit__heading-wrap">
-      <div class="pm-section__title-row pm-toolkit__title-row section-heading-pair">
-        <h2 class="page-display-heading section-heading-pair__title" id="seo-directions-title">Выбираем направление <span>под задачу</span></h2>
-      </div>
-    </div>
-    <div class="seo-directions__rows" style="margin-top:var(--section-content-gap);border-top:1px solid #C2C5CA">
-      <DirectionRows items={[...directions.map(item => ({ title: item.title, href: item.href, description: item.description, tags: item.label })), ...relatedPages]} />
-    </div>
-    <aside class="seo-not-for"><h3>Когда SEO может быть не в приоритете</h3><p>{notFor}</p><a class="seo-not-for__cta" href="#contacts">Обсудить, подходит ли SEO <span aria-hidden="true">↗</span></a></aside>
-  </section>
-</section>
-<style is:global>
-.seo-hub-section{padding:var(--section-space-y) var(--gutter)}
-.seo-hub-section .pm-toolkit__heading-wrap{padding-inline:0}
-.seo-directions__rows{margin-inline:calc(-1 * var(--gutter))}
-.seo-hub-section--dark{background:#0F0F0F;color:#E9EBEF}
-.seo-hub-section--dark .section-heading-pair__subtitle{color:rgba(233,235,239,.72)}
-.seo-not-for>a{grid-column:3;justify-self:stretch;align-self:center;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:0;padding:18px 20px;border:1px solid rgba(15,15,15,.4);background-image:linear-gradient(0deg,#0F0F0F 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;font:var(--type-button);letter-spacing:.08em;text-transform:uppercase;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s}
-.seo-not-for>a:hover{background-position:0 100%;border-color:#0F0F0F;color:#E9EBEF}
-.seo-not-for>a:focus-visible{outline:2px solid #FA001E;outline-offset:3px}
-.seo-not-for{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1fr) minmax(200px,.7fr);gap:28px;align-items:center;margin-top:48px;padding:26px;background:#F4F5F7}.seo-not-for h3{margin:0;font:var(--type-h4);text-transform:uppercase}.seo-not-for p{margin:0;font:var(--type-body-small);color:rgba(15,15,15,.68)}.seo-not-for>a{color:#0F0F0F;border-color:rgba(15,15,15,.4)}
-@media(max-width:900px){.seo-not-for{grid-template-columns:minmax(0,1fr) minmax(220px,.8fr)}.seo-not-for h3{grid-column:1;grid-row:1}.seo-not-for p{grid-column:1;grid-row:2}.seo-not-for>a{grid-column:2;grid-row:1/3}}
-@media(max-width:680px){.seo-not-for{grid-template-columns:1fr;margin-top:32px;padding:22px}.seo-not-for h3,.seo-not-for p,.seo-not-for>a{grid-column:1;grid-row:auto}.seo-not-for>a{width:100%}}
-@media(prefers-reduced-motion:reduce){.seo-not-for>a{transition:none}}
-</style>
+<div id={Astro.props.id ?? 'seo-hub'} class="seo-hub-details" aria-label="Подход, состав и оценка SEO-продвижения">
+  <PageBlocks {blocks} source="SEO-хаб" />
+</div>

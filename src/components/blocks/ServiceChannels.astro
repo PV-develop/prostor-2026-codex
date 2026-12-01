@@ -1,17 +1,19 @@
 ---
 import '../../styles/performance.css';
 import DirectionRows, { type Direction } from './DirectionRows.astro';
-interface Props { items: Direction[] }
-const { items: subservices } = Astro.props;
+import Section from './Section.astro';
+interface Props { items: Direction[]; id?: string; navLabel?: string | null; featured?: { title: string; description: string; label?: string; cta?: { label: string; href: string } } }
+const { items, id = 'channels', navLabel = 'Каналы', featured } = Astro.props;
 ---
-<section class="pm-toolkit" id="channels" data-page-nav="Каналы" aria-labelledby="pm-channels-title">
-  <div class="pm-toolkit__heading-wrap"><div class="pm-section__title-row pm-toolkit__title-row section-heading-pair"><h2 class="page-display-heading section-heading-pair__title" id="pm-channels-title"><slot name="heading">Подбираем <span>инструменты</span> под вашу задачу</slot></h2></div></div>
-  <div style="margin-top:var(--section-content-gap);border-top:1px solid #C2C5CA">
-    <DirectionRows items={subservices} />
-    <a class="pm-toolkit__featured export-hover-45" href="#expert" data-reveal data-m="srow" aria-label="Обсудить комплексный маркетинг">
-      <span class="pm-toolkit__featured-title"><span class="pm-toolkit__featured-badge">Всё вместе</span><span class="pm-toolkit__featured-name service-title service-title--row"><span>Комплексный</span> маркетинг</span></span>
-      <span class="pm-toolkit__featured-copy">Если нужно связать несколько направлений, соберём общий план: цели, каналы привлечения, задачи по сайту, аналитику и зоны ответственности. Определим, что запускать сначала и по каким показателям оценивать результат.<span>Обсудить комплексный маркетинг</span></span>
-      <span class="pm-toolkit__featured-arrow" aria-hidden="true">→</span>
-    </a>
+<Section {id} {navLabel} fullWidth>
+  <Fragment slot="heading"><slot name="heading">Подбираем <span class="heading-accent">инструменты</span> под вашу задачу</slot></Fragment>
+  {Astro.slots.has('description') && <Fragment slot="description"><slot name="description" /></Fragment>}
+  <div class="library-section__rows">
+    <DirectionRows {items} />
+    {featured && <a class="pm-toolkit__featured export-hover-45" href={featured.cta?.href} data-reveal data-m="srow">
+      <span class="pm-toolkit__featured-title">{featured.label && <span class="pm-toolkit__featured-badge">{featured.label}</span>}<span class="pm-toolkit__featured-name service-title service-title--row">{featured.title}</span></span>
+      <span class="pm-toolkit__featured-copy">{featured.description}{featured.cta && <span>{featured.cta.label}</span>}</span>
+      {featured.cta && <span class="pm-toolkit__featured-arrow" aria-hidden="true">→</span>}
+    </a>}
   </div>
-</section>
+</Section>

@@ -1,16 +1,17 @@
 ---
 export interface BlogPost { image: string; date: string; title: string; description: string; section: string; href?: string; }
-interface Props { heading: string; posts: readonly BlogPost[]; allLabel?: string; allHref?: string | null; }
-const { heading, posts, allLabel = 'Читать все записи', allHref = '#' } = Astro.props;
+interface Props { heading: string; posts: readonly BlogPost[]; allLabel?: string; allHref?: string | null; showHeading?: boolean; }
+const { heading, posts, allLabel = 'Читать все записи', allHref = null, showHeading = true } = Astro.props;
 const [featured, ...rest] = posts.slice(0, 3);
+const FeaturedTag = featured?.href ? 'a' : 'article';
 ---
 <div class="blog-articles">
   <div class="blog-articles__head">
-    <h2 class="blog-articles__heading">{heading}</h2>
+    {showHeading && <h2 class="blog-articles__heading">{heading}</h2>}
     {allHref && <a class="blog-articles__all" href={allHref}>{allLabel}<span>→</span></a>}
   </div>
   <div class="blog-articles__grid">
-    {featured && <a class="blog-featured" href={featured.href ?? '#'}>
+    {featured && <FeaturedTag class="blog-featured" href={featured.href}>
       <img src={featured.image} alt="" aria-hidden="true" loading="lazy" />
       <span class="blog-featured__scrim" aria-hidden="true"></span>
       <span class="blog-featured__body">
@@ -18,23 +19,23 @@ const [featured, ...rest] = posts.slice(0, 3);
         <h3>{featured.title}</h3>
         <p>{featured.description}</p>
       </span>
-    </a>}
-    {rest.map((post) => <a class="blog-minor" href={post.href ?? '#'}>
+    </FeaturedTag>}
+    {rest.map((post) => {const Tag = post.href ? 'a' : 'article'; return <Tag class="blog-minor" href={post.href}>
       <span class="blog-minor__meta"><span>{post.section}</span><span class="blog-minor__sep" aria-hidden="true">·</span><span>{post.date}</span></span>
       <h3>{post.title}</h3>
       <p>{post.description}</p>
-    </a>)}
+    </Tag>})}
   </div>
 </div>
 <style is:global>
 .blog-articles__head{display:flex;justify-content:space-between;align-items:end;gap:32px}
 .blog-articles__heading{margin:0;text-wrap:balance}
-.blog-articles__all{border:1px solid rgba(15,15,15,.4);background-image:linear-gradient(0deg,#0F0F0F 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;padding:20px 26px;font:600 12px var(--font-mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;display:flex;gap:18px;white-space:nowrap;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s}
-.blog-articles__all:hover{background-position:0 100%;color:var(--color-paper,#E9EBEF);border-color:#0F0F0F}
+.blog-articles__all{border:1px solid rgba(15,15,15,.4);background-image:linear-gradient(0deg,var(--color-ink) 50%,transparent 50%);background-size:100% 201%;background-position:0 0;background-repeat:no-repeat;padding:20px 26px;font:600 12px var(--font-mono,'JetBrains Mono',monospace);letter-spacing:.12em;text-transform:uppercase;display:flex;gap:18px;white-space:nowrap;transition:background-position .55s cubic-bezier(.7,0,.2,1),color .35s,border-color .35s}
+.blog-articles__all:hover{background-position:0 100%;color:var(--color-paper);border-color:var(--color-ink)}
 .blog-articles__grid{margin-top:var(--section-content-gap);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px}
 /* Featured card: latest post over its photo, darkened with a bottom gradient */
-.blog-featured{grid-row:1/3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;background:#0F0F0F;color:#E9EBEF;text-decoration:none;overflow:hidden}
-.blog-featured:hover{color:#E9EBEF}
+.blog-featured{grid-row:1/3;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;background:var(--color-ink);color:var(--color-paper);text-decoration:none;overflow:hidden}
+.blog-featured:hover{color:var(--color-paper)}
 .blog-featured>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .blog-featured:hover>img{transform:scale(1.03)}
 .blog-featured__scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,15,0) 38%,rgba(15,15,15,.85) 100%)}
@@ -47,11 +48,19 @@ const [featured, ...rest] = posts.slice(0, 3);
 .blog-featured:hover h3{opacity:.7}
 .blog-featured p{margin:0;font:var(--type-body);color:rgba(233,235,239,.75);max-width:520px;text-wrap:pretty}
 /* Text cards: no photos, tag + date line, title, description */
-.blog-minor{display:flex;flex-direction:column;background:var(--color-card,#F4F5F7);padding:30px 34px;text-decoration:none;transition:background .25s}
+.blog-minor{display:flex;flex-direction:column;background:var(--color-card);padding:30px 34px;text-decoration:none;transition:background .25s}
 .blog-minor:hover{background:#fff}
 .blog-minor__meta{display:flex;gap:10px;font:var(--type-meta);letter-spacing:.1em;text-transform:uppercase;color:rgba(15,15,15,.5)}
 .blog-minor h3{margin:20px 0 12px;text-wrap:balance;transition:color .2s}
-.blog-minor:hover h3{color:var(--color-red,#FA001E)}
+.blog-minor:hover h3{color:var(--color-red)}
 .blog-minor p{margin:0;font:var(--type-body);color:rgba(15,15,15,.72);text-wrap:pretty}
 @media(max-width:1000px){.blog-articles__head{flex-direction:column;align-items:flex-start;gap:24px}.blog-articles__grid{grid-template-columns:1fr;grid-template-rows:none;margin-top:var(--section-content-gap)}.blog-featured{grid-row:auto;min-height:440px}.blog-minor{padding:26px 28px}}
+</style>
+
+<style>
+.blog-articles__head:empty{display:none}
+.blog-articles__grid:has(>.blog-featured:only-child){grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.blog-featured:only-child{grid-row:auto;min-height:420px}
+.blog-articles__grid:has(>.blog-minor:nth-child(2):last-child){grid-template-rows:none}
+.blog-articles__grid:has(>.blog-minor:nth-child(2):last-child)>.blog-featured{grid-row:auto}
 </style>

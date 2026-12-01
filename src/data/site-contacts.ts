@@ -4,11 +4,13 @@ export const contactDetails = {
   email: { href: 'mailto:ork@prosto-r.ru', label: 'ork@prosto-r.ru' },
   telegram: 'https://telegram.me/agency_prostor',
   max: 'https://max.ru/',
+  whatsapp: 'https://wa.me/79118270369',
 };
 
+// A separate brief document is not available; the card offers the existing mail channel.
 export const defaultBrief = {
-  heading: 'Или сразу заполните',
-  secondLine: 'бриф из 5 вопросов',
-  description: 'Чем раньше мы поймём задачу, тем точнее подготовим предложение.',
-  cta: { label: 'Заполнить бриф', href: '#' },
+  heading: 'Расскажите о задаче',
+  secondLine: 'в письме',
+  description: 'Опишите продукт, цель проекта, сайт, текущую ситуацию и желаемый срок. Приложите материалы, которые помогут разобраться в задаче.',
+  cta: { label: 'Написать о проекте', href: contactDetails.email.href },
 };

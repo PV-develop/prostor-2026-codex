@@ -2,12 +2,16 @@
 import { getCollection } from 'astro:content';
 import SiteHeader from '../../components/blocks/SiteHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageSections, blockEntries } from '../../content/blocks';
 import PageBlocks from '../../components/content/PageBlocks.astro';
 import '../../styles/global.css';
 import '../../styles/performance.css';
 
 export async function getStaticPaths() {
-  return (await getCollection('seo')).map(entry => ({
+  const entries = [...await getCollection('seo'), ...await getCollection('services')];
+  const ids = entries.map(entry => entry.id);
+  if (new Set(ids).size !== ids.length) throw new Error('URL услуги принадлежит нескольким записям контента. Проверьте seo/ и services/.');
+  return entries.map(entry => ({
     params: { slug: entry.id }, props: { entry },
   }));
 }
@@ -17,7 +21,7 @@ const { title, description, noindex, blocks } = entry.data;
 <BaseLayout {title} {description} {noindex}>
   <main class="performance-page">
     {!blocks.some(block => block.type === 'hero') && <>
-      <SiteHeader activeSection="services" sections={blocks.map(block => block.type)} />
+      <SiteHeader activeSection="services" pageSections={pageSections(blocks)} contactHref={blockEntries(blocks).find(entry => entry.block.type === 'contacts') ? `#${blockEntries(blocks).find(entry => entry.block.type === 'contacts')!.id}` : undefined} />
       <h1 class="pm-section page-display-heading">{title}</h1>
     </>}
     <PageBlocks {blocks} source={entry.filePath ?? entry.id} />

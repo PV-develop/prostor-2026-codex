@@ -6,11 +6,11 @@ const defaultCertificates = [
   { src: '/src/certificates/yandex-direct.png', alt: 'Сертификат партнёра Яндекс Директ' },
   { src: '/src/certificates/it-accreditation.png', alt: 'Запись компании в реестре аккредитованных IT-компаний' },
 ];
-interface Props { items?: { src: string; alt: string }[] }
-const { items: certificates = defaultCertificates } = Astro.props;
+interface Props { id?: string; navLabel?: string | null; items?: { src: string; alt: string }[] }
+const { id, navLabel, items: certificates = defaultCertificates } = Astro.props;
 ---
 
-<section class="certificates" aria-label="Сертификаты и подтверждения партнёрства">
+<section id={id} data-page-nav={navLabel ?? undefined} class="certificates" aria-label="Сертификаты и подтверждения партнёрства">
   <div class="certificates__grid">
     {certificates.map((certificate) => <figure class="certificates__item">
       <img src={certificate.src} alt={certificate.alt} loading="lazy" />
@@ -19,7 +19,7 @@ const { items: certificates = defaultCertificates } = Astro.props;
 </section>
 
 <style>
-.certificates{background:#0f0f0f;padding:var(--section-space-y) var(--gutter)}
+.certificates{background:var(--color-ink);padding:var(--section-space-y) var(--gutter)}
 .certificates__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,28px);max-width:1680px;margin:0 auto}
 .certificates__item{margin:0;min-width:0;background:#202020;overflow:hidden}
 .certificates__item img{display:block;width:100%;height:auto;aspect-ratio:252/324;object-fit:cover}

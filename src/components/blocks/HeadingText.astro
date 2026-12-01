@@ -1,0 +1,10 @@
+---
+interface Props { text: string; accent?: string; outline?: boolean }
+const { text, accent, outline = false } = Astro.props;
+const position = accent ? text.indexOf(accent) : -1;
+---
+{position < 0 ? text : <>{text.slice(0, position)}<span class:list={['heading-accent', outline && 'heading-accent--outline']}>{accent}</span>{text.slice(position + accent!.length)}</>}
+<style is:global>
+.heading-accent{color:var(--color-red)}
+.heading-accent--outline{color:transparent;-webkit-text-stroke:2px var(--heading-outline,var(--color-ink))}
+</style>

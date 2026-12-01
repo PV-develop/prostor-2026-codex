@@ -1,9 +1,11 @@
-import { getEntry } from 'astro:content';
+import { getEntry, getCollection } from 'astro:content';
+import { seoHubBlocks } from '../content/seo-hub';
 import type { ContentBlock } from '../content/schema';
 
 interface Example {
   block?: ContentBlock;
   source?: string;
+  sourceHref?: string;
   slug: string;
   label: string;
   code: string;
@@ -21,7 +23,7 @@ function example(slug: string, code: string, label = 'Пример'): Example {
 }
 
 const library: Entry[] = [
-  { id: 'hero', title: 'Первый экран', description: 'Заголовок, предложение и основные действия. У обеих композиций общие SiteHeader и HeroContent.', examples: [example('home-hero', '<HeroLight />', 'Главная'), example('service-hero', '<ServiceHero {...hero} />', 'Performance-маркетинг'), example('contextual-hero', '<ServiceHero {...contextualHero} />', 'Контекстная реклама')] },
+  { id: 'hero', title: 'Первый экран', description: 'Заголовок, предложение и основные действия. У обеих композиций общие SiteHeader и HeroContent.', examples: [example('home-hero', '<HeroLight />', 'Главная'), example('service-hero', '<ServiceHero {...hero} />', 'Performance-маркетинг'), example('contextual-hero', '<ServiceHero {...contextualHero} />', 'Контекстная реклама'), example('ai-optimization-hero', '<ServiceHero {...aiOptimizationHero} />', 'AI-оптимизация · песочные часы')] },
   { id: 'header', title: 'Шапка и навигация', description: 'Логотип, меню и переходы между разделами страницы.', examples: [example('header', '<SiteHeader activeSection="services" />')] },
   { id: 'directions', title: 'Каталог направлений', description: 'Список направлений с описаниями, тегами и ссылками. Обе композиции используют DirectionRows.', examples: [example('directions', '<Services items={directions} />', 'Главная'), example('channels', '<ServiceChannels items={subservices} />', 'Услуга')] },
   { id: 'cases', title: 'Кейсы', description: 'Подборка проектов с фотографиями и измеримыми результатами.', examples: [example('cases', '<Cases items={cases} />')] },
@@ -46,28 +48,58 @@ const library: Entry[] = [
 export async function getLibrary() {
   const pilot = await getEntry('seo', 'seo-internet-magazinov');
   const seoPage = await getEntry('seo', 'seo-prodvizhenie');
-  const withSeoHub: Entry[] = seoPage ? [...library, {
-    id: 'seo-hub', title: 'SEO-хаб', description: 'Специфичный для SEO блок с подходом, составом работ, показателями, тарифами и выбором направления.',
-    examples: [example('seo-hub', '<SeoHubDetails {...block} />', 'SEO-продвижение')],
-  }] : library;
-  return withSeoHub.map(entry => {
+  const services = await getCollection('services');
+  const service = (id: string) => services.find(entry => entry.id === id)!;
+  const performance = service('performance-marketing');
+  const contextual = service('kontekstnaya-reklama');
+  const targeted = service('targetirovannaya-reklama');
+  const avito = service('prodvizhenie-na-avito');
+  const ai = service('ai-optimizaciya');
+  const find = (entry: typeof performance | typeof seoPage, type: ContentBlock['type']) => entry?.data.blocks.find(block => block.type === type);
+  const hub = seoPage?.data.blocks.find(block => block.type === 'seo-hub');
+  const bindings: Record<string, { block?: ContentBlock; entry: typeof performance | typeof seoPage }> = {
+    'service-hero': { block: find(performance,'hero'), entry: performance },
+    'contextual-hero': { block: find(contextual,'hero'), entry: contextual },
+    'ai-optimization-hero': { block: find(ai,'hero'), entry: ai },
+    channels: { block: find(performance,'directions'), entry: performance },
+    cases: { block: find(performance,'cases'), entry: performance },
+    tasks: { block: find(performance,'tasks'), entry: performance },
+    'tasks-reversed': { block: hub?.type === 'seo-hub' ? seoHubBlocks(hub).find(block => block.type === 'tasks') : undefined, entry: seoPage },
+    process: { block: find(contextual,'process'), entry: contextual },
+    carousel: { block: find(contextual,'process') ? { ...find(contextual,'process')!, type: 'process', carousel: true } as ContentBlock : undefined, entry: contextual },
+    expert: { block: find(performance,'expert'), entry: performance },
+    matrix: { block: find(performance,'matrix'), entry: performance },
+    budget: { block: find(contextual,'budget'), entry: contextual },
+    metrics: { block: find(performance,'metrics'), entry: performance },
+    analytics: { block: find(performance,'analytics'), entry: performance },
+    timeline: { block: find(targeted,'timeline'), entry: targeted },
+    pricing: { block: find(performance,'pricing'), entry: performance },
+    'package-pricing': { block: find(contextual,'packages'), entry: contextual },
+    faq: { block: find(performance,'faq'), entry: performance },
+    articles: { block: find(performance,'blog'), entry: performance },
+    certificates: { block: find(performance,'certificates'), entry: performance },
+    'blog-md': { block: find(seoPage,'blog'), entry: seoPage },
+    'seo-hub': { block: hub, entry: seoPage },
+    'platform-cards': { block: find(targeted,'cards'), entry: targeted },
+    'channel-fit': { block: find(avito,'channel-fit'), entry: avito },
+  };
+  const entries: Entry[] = [...library,
+    { id: 'seo-hub', title: 'SEO-хаб', description: 'Составная SEO-секция использует общий PageBlocks для всех вложенных блоков.', examples: [example('seo-hub','<PageBlocks blocks={[block]} />','SEO-продвижение')] },
+    { id: 'cards', title: 'Карточки площадок', description: 'ServiceCardGrid: пояснение, отдельный CTA каждой карточки и сквозной механизм повторного контакта.', examples: [example('platform-cards','<PageBlocks blocks={[block]} />','VK · MAX · Telegram')] },
+    { id: 'channel-fit', title: 'Когда канал не подходит', description: 'Общая композиция ChannelFit для ограничений рекламного канала или SEO.', examples: [example('channel-fit','<PageBlocks blocks={[block]} />')] },
+  ];
+  return entries.map(entry => {
+    const examples = entry.examples.map(ex => {
+      const binding = bindings[ex.slug];
+      if (!binding?.block || !binding.entry) return ex;
+      return { ...ex, block: binding.block, source: binding.entry.filePath ?? binding.entry.id,
+        sourceHref: `/services/${binding.entry.id}/`, code: JSON.stringify(binding.block,null,2) };
+    });
     const mdType = entry.id === 'blog' ? 'blog' : entry.id;
-    const contentEntry = ['seo-hub', 'blog', 'expert'].includes(entry.id) ? seoPage : pilot;
-    if (['seo-hub', 'blog', 'expert'].includes(entry.id) && contentEntry) {
-      const block = contentEntry.data.blocks.find(item => item.type === mdType);
-      if (!block) return entry;
-      const preview: Example = {
-        label: 'Из Markdown', slug: `md-${mdType}`,
-        code: JSON.stringify(block, null, 2), block, source: contentEntry.filePath ?? contentEntry.id,
-      };
-      return { ...entry, examples: [...entry.examples, preview] };
-    }
-    const block = pilot?.data.blocks.find(item => item.type === entry.id);
-    if (!block || !pilot) return entry;
-    const preview: Example = {
-      label: 'Из Markdown', slug: `md-${block.type}`,
-      code: JSON.stringify(block, null, 2), block, source: pilot.filePath ?? pilot.id,
-    };
-    return { ...entry, examples: [...entry.examples, preview] };
+    const contentEntry = ['seo-hub','blog','expert'].includes(entry.id) ? seoPage : pilot;
+    const block = contentEntry?.data.blocks.find(item => item.type === mdType);
+    if (block && contentEntry) examples.push({ label: 'Из Markdown', slug: `md-${mdType}`, block,
+      source: contentEntry.filePath ?? contentEntry.id, sourceHref: `/services/${contentEntry.id}/`, code: JSON.stringify(block,null,2) });
+    return { ...entry, examples };
   });
 }

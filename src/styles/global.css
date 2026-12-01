@@ -1,4 +1,4 @@
-@font-face{font-family:Onest;font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/onest-400.ttf") format("truetype")}@font-face{font-family:Onest;font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/onest-500.ttf") format("truetype")}@font-face{font-family:Onest;font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/onest-600.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/jetbrains-mono-400.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/jetbrains-mono-500.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/jetbrains-mono-600.ttf") format("truetype")}@font-face{font-family:Steelfish;font-weight:700;font-display:swap;font-stretch:25% 100%;src:url("/fonts/Steelfish-Bold.ttf") format("truetype")}@font-face{font-family:Steelfish;font-weight:800;font-display:swap;font-stretch:25% 100%;src:url("/fonts/Steelfish-ExtraBold.ttf") format("truetype")}body{margin:0;background:#0F0F0F;font-family:Onest,system-ui,sans-serif;color:#0F0F0F;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:inherit}@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes marqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}@keyframes spin{to{transform:rotate(360deg)}}[data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}[data-reveal].in{opacity:1;transform:none}
+@font-face{font-family:Onest;font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/onest-400.ttf") format("truetype")}@font-face{font-family:Onest;font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/onest-500.ttf") format("truetype")}@font-face{font-family:Onest;font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/onest-600.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/jetbrains-mono-400.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url("/fonts/jetbrains-mono-500.ttf") format("truetype")}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url("/fonts/jetbrains-mono-600.ttf") format("truetype")}@font-face{font-family:Steelfish;font-weight:700;font-display:swap;font-stretch:25% 100%;src:url("/fonts/Steelfish-Bold.ttf") format("truetype")}@font-face{font-family:Steelfish;font-weight:800;font-display:swap;font-stretch:25% 100%;src:url("/fonts/Steelfish-ExtraBold.ttf") format("truetype")}body{margin:0;background:var(--color-ink);font-family:Onest,system-ui,sans-serif;color:var(--color-ink);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}a:hover{color:inherit}@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes marqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}@keyframes spin{to{transform:rotate(360deg)}}[data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}[data-reveal].in{opacity:1;transform:none}
 /* Menu opens as the «Меню» button box stretching into a light rectangle
    that floods the screen — anchored at the button, it sweeps down and to
    the left; content then fades in from above. Closing shrinks the rectangle
@@ -22,6 +22,7 @@
   [data-m="srow"] {
     grid-template-columns: var(--guide-left) var(--guide-gap) minmax(0, 1fr) 56px;
     grid-template-areas: "title . description arrow";
+    column-gap: 0;
   }
   [data-m="srow"] > :first-child { grid-area: title; }
   [data-m="srow"] > :nth-child(2) { grid-area: description; margin-right: 24px; }
@@ -50,7 +51,7 @@
 [data-menu]{padding:14px 20px 22px!important;max-height:100svh!important}
 [data-menu] [data-mh]{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px!important;padding-bottom:14px}
 [data-menu] [data-mh]>a[href^="tel"]{display:none}
-[data-menu] [data-mh]>button{order:2!important;margin-left:auto!important;min-width:0!important;border:0!important;background:transparent!important;padding:2px!important;color:#0F0F0F!important}
+[data-menu] [data-mh]>button{order:2!important;margin-left:auto!important;min-width:0!important;border:0!important;background:transparent!important;padding:2px!important;color:var(--color-ink)!important}
 [data-menu] [data-mhlabel]{display:none}
 [data-menu] [data-mh]>button>span:last-child svg{width:22px!important;height:22px!important}
 [data-menu] [data-mg]{grid-template-columns:1fr!important;gap:24px!important;padding-top:18px}
@@ -73,7 +74,7 @@
 [data-menu] [data-msoc]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin-top:6px}
 [data-menu] [data-mcta]{display:flex!important;margin-top:12px}
 [data-screen-label^="01"]{min-height:0!important}
-[data-m="heropad"]{padding:0 20px!important}
+[data-m="heropad"]{padding:0 var(--gutter)!important}
 [data-m="herogrid"]{display:flex!important;flex-direction:column;align-items:stretch;padding:36px 0 48px!important;gap:32px}
 [data-m="lead"]{display:none!important}
 [data-m="leadm"]{display:block!important;order:1}
@@ -90,26 +91,26 @@
 [data-fmark]{width:100%!important;max-width:100%!important;margin-left:0!important;aspect-ratio:168/34!important;background:url(/src/logo-white.svg) no-repeat 100% 0/130.36% auto}
 [data-fmark]>svg{display:none!important}
 [data-m="trust"]{margin:0 20px!important;grid-template-columns:minmax(0,1fr)!important;row-gap:14px;padding:18px 0 22px!important}
-[data-m="s2head"]{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:24px!important;padding:0 20px!important}
-[data-m="s2head"] p{font:var(--type-body)!important}
-[data-m="srow"]{grid-template-columns:minmax(0,1fr) 48px!important;grid-template-areas:"t a" "d d";gap:14px 16px!important;padding:28px 20px!important;align-items:start!important}
+[data-m="s2head"]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start!important;gap:24px!important;padding:0 var(--gutter)!important}
+[data-m="s2head"] p{font:var(--type-body)!important;grid-column:1;align-self:start}
+[data-m="srow"]{grid-template-columns:minmax(0,1fr) 48px!important;grid-template-areas:"t a" "d d";gap:14px 16px!important;padding:28px var(--gutter)!important;align-items:start!important}
 [data-m="srow"]>:nth-child(1){grid-area:t}
 [data-m="srow"]>:nth-child(2){grid-area:d;max-width:none!important}
 [data-m="srow"]>:nth-child(3){grid-area:a;width:48px!important;height:48px!important;justify-self:end}
-[data-m="otr"]{margin-top:96px!important;padding:0 20px!important;display:flex!important;flex-direction:column;gap:24px}
-[data-m="sechead"]{flex-direction:column;align-items:flex-start!important;gap:28px!important;padding:0 20px!important}
+[data-m="otr"]{margin-top:96px!important;padding:0 var(--gutter)!important;display:flex!important;flex-direction:column;gap:24px}
+[data-m="sechead"]{flex-direction:column;align-items:flex-start!important;gap:28px!important;padding:0 var(--gutter)!important}
 [data-m="sechead"]>a{margin-bottom:0!important}
-[data-m="cases"]{margin-top:48px!important;padding:0 20px!important;grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+[data-m="cases"]{margin-top:48px!important;padding:0 var(--gutter)!important;grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
 [data-m="cases"]>a{height:auto!important;margin-top:0!important}
 [data-m="cases"] [data-gs-photo]{height:300px!important}
-[data-m="team"]{margin-top:48px!important;padding:0 20px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+[data-m="team"]{margin-top:48px!important;padding:0 var(--gutter)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
 [data-team-card]{padding:12px!important}
 [data-team-caption]{padding:16px 0 2px!important}
 [data-team-name]{font:var(--type-h4)!important}
 [data-team-role],[data-team-year]{font:var(--type-meta)!important;margin-top:10px!important}
 [data-team-year]{margin-top:12px!important}
 [data-team-number]{left:10px!important;bottom:10px!important;min-width:32px!important;padding:8px!important;font:var(--type-meta)!important}
-[data-m="s4head"]{padding:0 20px!important;gap:20px!important}
+[data-m="s4head"]{padding:0 var(--gutter)!important;gap:20px!important}
 [data-m="s4head"]>div:first-child{flex-direction:column;gap:20px!important}
 [data-m="procnote"]{margin:16px 20px 0!important;flex-direction:column;gap:6px!important}
 [data-m="cta"]{margin:56px 20px 0!important;padding:36px 20px!important;gap:28px!important}
@@ -117,7 +118,7 @@
 [data-m="spacer"]{height:80px!important}
 [data-m="quote"]{padding:64px 20px 0!important;display:flex!important;flex-direction:column;gap:20px}
 [data-m="quote"]>div:first-child{font:var(--type-quote-mark)!important}
-[data-m="contacts"]{padding:0 20px!important}
+[data-m="contacts"]{padding:0 var(--gutter)!important}
 [data-screen-label^="07"]{margin:80px 20px 0!important;padding-top:48px!important}
 [data-m="fbar"]{display:flex!important;flex-wrap:wrap;gap:16px 24px!important;margin-top:56px!important}
 [data-m="fbar"]>div{justify-content:flex-start!important;order:3;flex-basis:100%}
@@ -125,147 +126,147 @@
 }
 
 /* Hover states ported from the Claude Design export. */
-.export-hover-1:hover{background-position:0 100% !important;color:#0F0F0F !important}
-.export-hover-2:hover{background:#E9EBEF !important;color:#0F0F0F !important}
-.export-hover-3:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-4:hover{color:#FA001E !important}
-.export-hover-5:hover{color:#FA001E !important}
-.export-hover-6:hover{color:#FA001E !important}
-.export-hover-7:hover{color:#FA001E !important}
-.export-hover-8:hover{color:#FA001E !important}
-.export-hover-9:hover{color:#FA001E !important}
-.export-hover-10:hover{color:#FA001E !important}
-.export-hover-11:hover{color:#FA001E !important}
-.export-hover-12:hover{color:#FA001E !important}
-.export-hover-13:hover{color:#FA001E !important}
-.export-hover-14:hover{color:#FA001E !important}
-.export-hover-15:hover{color:#FA001E !important}
-.export-hover-16:hover{color:#FA001E !important}
-.export-hover-17:hover{color:#FA001E !important}
-.export-hover-18:hover{color:#FA001E !important}
-.export-hover-19:hover{color:#FA001E !important}
-.export-hover-20:hover{color:#FA001E !important}
-.export-hover-21:hover{color:#FA001E !important}
-.export-hover-22:hover{color:#FA001E !important}
-.export-hover-23:hover{color:#FA001E !important}
-.export-hover-24:hover{color:#FA001E !important}
-.export-hover-25:hover{color:#FA001E !important}
-.export-hover-26:hover{color:#FA001E !important}
-.export-hover-27:hover{color:#FA001E !important}
-.export-hover-28:hover{color:#FA001E !important}
-.export-hover-29:hover{color:#FA001E !important}
-.export-hover-30:hover{color:#FA001E !important}
-.export-hover-31:hover{color:#FA001E !important}
-.export-hover-32:hover{color:#FA001E !important}
-.export-hover-33:hover{color:#FA001E !important}
-.export-hover-34:hover{color:#FA001E !important}
-.export-hover-35:hover{color:#FA001E !important}
-.export-hover-36:hover{background-position:0 100% !important;color:#0F0F0F !important}
-.export-hover-37:hover{background-position:0 100% !important;color:#0F0F0F !important;border-color:#E9EBEF !important}
+.export-hover-1:hover{background-position:0 100% !important;color:var(--color-ink) !important}
+.export-hover-2:hover{background:var(--color-paper) !important;color:var(--color-ink) !important}
+.export-hover-3:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-4:hover{color:var(--color-red) !important}
+.export-hover-5:hover{color:var(--color-red) !important}
+.export-hover-6:hover{color:var(--color-red) !important}
+.export-hover-7:hover{color:var(--color-red) !important}
+.export-hover-8:hover{color:var(--color-red) !important}
+.export-hover-9:hover{color:var(--color-red) !important}
+.export-hover-10:hover{color:var(--color-red) !important}
+.export-hover-11:hover{color:var(--color-red) !important}
+.export-hover-12:hover{color:var(--color-red) !important}
+.export-hover-13:hover{color:var(--color-red) !important}
+.export-hover-14:hover{color:var(--color-red) !important}
+.export-hover-15:hover{color:var(--color-red) !important}
+.export-hover-16:hover{color:var(--color-red) !important}
+.export-hover-17:hover{color:var(--color-red) !important}
+.export-hover-18:hover{color:var(--color-red) !important}
+.export-hover-19:hover{color:var(--color-red) !important}
+.export-hover-20:hover{color:var(--color-red) !important}
+.export-hover-21:hover{color:var(--color-red) !important}
+.export-hover-22:hover{color:var(--color-red) !important}
+.export-hover-23:hover{color:var(--color-red) !important}
+.export-hover-24:hover{color:var(--color-red) !important}
+.export-hover-25:hover{color:var(--color-red) !important}
+.export-hover-26:hover{color:var(--color-red) !important}
+.export-hover-27:hover{color:var(--color-red) !important}
+.export-hover-28:hover{color:var(--color-red) !important}
+.export-hover-29:hover{color:var(--color-red) !important}
+.export-hover-30:hover{color:var(--color-red) !important}
+.export-hover-31:hover{color:var(--color-red) !important}
+.export-hover-32:hover{color:var(--color-red) !important}
+.export-hover-33:hover{color:var(--color-red) !important}
+.export-hover-34:hover{color:var(--color-red) !important}
+.export-hover-35:hover{color:var(--color-red) !important}
+.export-hover-36:hover{background-position:0 100% !important;color:var(--color-ink) !important}
+.export-hover-37:hover{background-position:0 100% !important;color:var(--color-ink) !important;border-color:var(--color-paper) !important}
 .export-hover-38:hover{padding-left:8px !important}
 .export-hover-39:hover{padding-left:8px !important}
-.export-hover-40:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-41:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-42:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-43:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-44:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-45:hover{background-position:0 100% !important;color:#0F0F0F !important}
-.export-hover-46:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-47:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-48:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-49:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-50:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-51:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-52:hover{color:#0F0F0F !important;gap:.36em !important}
+.export-hover-40:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-41:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-42:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-43:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-44:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-45:hover{background-position:0 100% !important;color:var(--color-ink) !important}
+.export-hover-46:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-47:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-48:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-49:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-50:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-51:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-52:hover{color:var(--color-ink) !important;gap:.36em !important}
 .export-hover-53:hover{background-position:0 100% !important}
-.export-hover-54:hover{background-position:0 100% !important;color:#0F0F0F !important;border-color:#E9EBEF !important}
+.export-hover-54:hover{background-position:0 100% !important;color:var(--color-ink) !important;border-color:var(--color-paper) !important}
 .export-hover-55:hover{transform:translateY(-12px) !important}
 .export-hover-56:hover{transform:translateY(-12px) !important}
 .export-hover-57:hover{transform:translateY(-12px) !important}
-.export-hover-58:hover{background-position:0 100% !important;color:#0F0F0F !important;border-color:#E9EBEF !important}
-.export-hover-59:hover{gap:26px !important;color:#FA001E !important;border-color:#FA001E !important}
-.export-hover-60:hover{border-color:#E9EBEF !important}
-.export-hover-61:hover{background-position:0 100% !important;color:#0F0F0F !important}
+.export-hover-58:hover{background-position:0 100% !important;color:var(--color-ink) !important;border-color:var(--color-paper) !important}
+.export-hover-59:hover{gap:26px !important;color:var(--color-red) !important;border-color:var(--color-red) !important}
+.export-hover-60:hover{border-color:var(--color-paper) !important}
+.export-hover-61:hover{background-position:0 100% !important;color:var(--color-ink) !important}
 .export-hover-62:hover{background-position:0 100% !important}
-.export-hover-63:hover{color:#FA001E !important}
-.export-hover-64:hover{color:#FA001E !important}
-.export-hover-65:hover{color:#FA001E !important}
-.export-hover-66:hover{background:#E9EBEF !important;color:#0F0F0F !important}
-.export-hover-67:hover{background:#E9EBEF !important;color:#0F0F0F !important}
-.export-hover-68:hover{color:#FA001E !important}
-.export-hover-69:hover{color:#FA001E !important}
-.export-hover-70:hover{color:#FA001E !important}
-.export-hover-71:hover{background:#E9EBEF !important;color:#0F0F0F !important}
-.export-hover-72:hover{background:#E9EBEF !important;color:#0F0F0F !important}
-.export-hover-73:hover{color:#FA001E !important;gap:20px !important}
-.export-hover-74:hover{color:#FA001E !important;gap:20px !important}
-.export-hover-75:hover{color:#FA001E !important;gap:20px !important}
-.export-hover-76:hover{color:#FA001E !important}
-.export-hover-77:hover{color:#FA001E !important}
-.export-hover-78:hover{color:#FA001E !important}
-.export-hover-79:hover{color:#FA001E !important}
-.export-hover-80:hover{color:#FA001E !important}
-.export-hover-81:hover{color:#FA001E !important}
-.export-hover-82:hover{color:#FA001E !important}
-.export-hover-83:hover{color:#FA001E !important}
-.export-hover-84:hover{color:#FA001E !important}
-.export-hover-85:hover{color:#FA001E !important}
-.export-hover-86:hover{color:#FA001E !important}
-.export-hover-87:hover{color:#FA001E !important}
-.export-hover-88:hover{color:#FA001E !important}
-.export-hover-89:hover{color:#FA001E !important}
-.export-hover-90:hover{color:#FA001E !important}
-.export-hover-91:hover{color:#FA001E !important}
-.export-hover-92:hover{color:#FA001E !important}
-.export-hover-93:hover{color:#FA001E !important}
-.export-hover-94:hover{color:#FA001E !important}
-.export-hover-95:hover{color:#FA001E !important}
-.export-hover-96:hover{color:#FA001E !important}
-.export-hover-97:hover{color:#FA001E !important}
-.export-hover-98:hover{color:#FA001E !important}
-.export-hover-99:hover{color:#FA001E !important}
-.export-hover-100:hover{color:#FA001E !important}
-.export-hover-101:hover{color:#FA001E !important}
-.export-hover-102:hover{color:#FA001E !important}
-.export-hover-103:hover{color:#FA001E !important}
-.export-hover-104:hover{color:#FA001E !important}
-.export-hover-105:hover{color:#FA001E !important}
-.export-hover-106:hover{color:#FA001E !important}
-.export-hover-107:hover{color:#FA001E !important}
-.export-hover-108:hover{color:#FA001E !important}
-.export-hover-109:hover{color:#FA001E !important}
-.export-hover-110:hover{color:#FA001E !important}
-.export-hover-111:hover{color:#FA001E !important}
-.export-hover-112:hover{color:#FA001E !important}
-.export-hover-113:hover{color:#FA001E !important}
-.export-hover-114:hover{color:#FA001E !important}
-.export-hover-115:hover{color:#FA001E !important}
-.export-hover-116:hover{color:#FA001E !important}
-.export-hover-117:hover{color:#FA001E !important}
-.export-hover-118:hover{color:#FA001E !important}
-.export-hover-119:hover{color:#FA001E !important}
-.export-hover-120:hover{color:#FA001E !important}
-.export-hover-121:hover{color:#E9EBEF !important}
-.export-hover-122:hover{color:#E9EBEF !important}
-.export-hover-123:hover{color:#E9EBEF !important}
-.export-hover-124:hover{color:#E9EBEF !important}
-.export-hover-125:hover{background:#FA001E !important;border-color:#FA001E !important}
+.export-hover-63:hover{color:var(--color-red) !important}
+.export-hover-64:hover{color:var(--color-red) !important}
+.export-hover-65:hover{color:var(--color-red) !important}
+.export-hover-66:hover{background:var(--color-paper) !important;color:var(--color-ink) !important}
+.export-hover-67:hover{background:var(--color-paper) !important;color:var(--color-ink) !important}
+.export-hover-68:hover{color:var(--color-red) !important}
+.export-hover-69:hover{color:var(--color-red) !important}
+.export-hover-70:hover{color:var(--color-red) !important}
+.export-hover-71:hover{background:var(--color-paper) !important;color:var(--color-ink) !important}
+.export-hover-72:hover{background:var(--color-paper) !important;color:var(--color-ink) !important}
+.export-hover-73:hover{color:var(--color-red) !important;gap:20px !important}
+.export-hover-74:hover{color:var(--color-red) !important;gap:20px !important}
+.export-hover-75:hover{color:var(--color-red) !important;gap:20px !important}
+.export-hover-76:hover{color:var(--color-red) !important}
+.export-hover-77:hover{color:var(--color-red) !important}
+.export-hover-78:hover{color:var(--color-red) !important}
+.export-hover-79:hover{color:var(--color-red) !important}
+.export-hover-80:hover{color:var(--color-red) !important}
+.export-hover-81:hover{color:var(--color-red) !important}
+.export-hover-82:hover{color:var(--color-red) !important}
+.export-hover-83:hover{color:var(--color-red) !important}
+.export-hover-84:hover{color:var(--color-red) !important}
+.export-hover-85:hover{color:var(--color-red) !important}
+.export-hover-86:hover{color:var(--color-red) !important}
+.export-hover-87:hover{color:var(--color-red) !important}
+.export-hover-88:hover{color:var(--color-red) !important}
+.export-hover-89:hover{color:var(--color-red) !important}
+.export-hover-90:hover{color:var(--color-red) !important}
+.export-hover-91:hover{color:var(--color-red) !important}
+.export-hover-92:hover{color:var(--color-red) !important}
+.export-hover-93:hover{color:var(--color-red) !important}
+.export-hover-94:hover{color:var(--color-red) !important}
+.export-hover-95:hover{color:var(--color-red) !important}
+.export-hover-96:hover{color:var(--color-red) !important}
+.export-hover-97:hover{color:var(--color-red) !important}
+.export-hover-98:hover{color:var(--color-red) !important}
+.export-hover-99:hover{color:var(--color-red) !important}
+.export-hover-100:hover{color:var(--color-red) !important}
+.export-hover-101:hover{color:var(--color-red) !important}
+.export-hover-102:hover{color:var(--color-red) !important}
+.export-hover-103:hover{color:var(--color-red) !important}
+.export-hover-104:hover{color:var(--color-red) !important}
+.export-hover-105:hover{color:var(--color-red) !important}
+.export-hover-106:hover{color:var(--color-red) !important}
+.export-hover-107:hover{color:var(--color-red) !important}
+.export-hover-108:hover{color:var(--color-red) !important}
+.export-hover-109:hover{color:var(--color-red) !important}
+.export-hover-110:hover{color:var(--color-red) !important}
+.export-hover-111:hover{color:var(--color-red) !important}
+.export-hover-112:hover{color:var(--color-red) !important}
+.export-hover-113:hover{color:var(--color-red) !important}
+.export-hover-114:hover{color:var(--color-red) !important}
+.export-hover-115:hover{color:var(--color-red) !important}
+.export-hover-116:hover{color:var(--color-red) !important}
+.export-hover-117:hover{color:var(--color-red) !important}
+.export-hover-118:hover{color:var(--color-red) !important}
+.export-hover-119:hover{color:var(--color-red) !important}
+.export-hover-120:hover{color:var(--color-red) !important}
+.export-hover-121:hover{color:var(--color-paper) !important}
+.export-hover-122:hover{color:var(--color-paper) !important}
+.export-hover-123:hover{color:var(--color-paper) !important}
+.export-hover-124:hover{color:var(--color-paper) !important}
+.export-hover-125:hover{background:var(--color-red) !important;border-color:var(--color-red) !important}
 
 
 /* Light hero variant buttons: the ink primary ignites red on hover, the
    dark-outline secondary fills ink and flips its label to paper. */
-.export-hover-127:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-128:hover{background-position:0 100% !important;color:#E9EBEF !important;border-color:#0F0F0F !important}
+.export-hover-127:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-128:hover{background-position:0 100% !important;color:var(--color-paper) !important;border-color:var(--color-ink) !important}
 /* Header menu button: the ink (light theme) / paper (dark theme) fill wipes
    in from the bottom on hover, mirroring the hero outline buttons. */
-.export-hover-129:hover{background-position:0 100% !important;color:#E9EBEF !important}
-.export-hover-130:hover{background-position:0 100% !important;color:#0F0F0F !important}
+.export-hover-129:hover{background-position:0 100% !important;color:var(--color-paper) !important}
+.export-hover-130:hover{background-position:0 100% !important;color:var(--color-ink) !important}
 
 
 /* Restored process lead block interaction states. */
-[data-focus-state="export-focus-1"]:focus{border-color:#E9EBEF !important}
-[data-focus-state="export-focus-2"]:focus{border-color:#E9EBEF !important}
-.export-hover-126:hover{background-position:0 100% !important;color:#0F0F0F !important;gap:36px !important}
+[data-focus-state="export-focus-1"]:focus{border-color:var(--color-paper) !important}
+[data-focus-state="export-focus-2"]:focus{border-color:var(--color-paper) !important}
+.export-hover-126:hover{background-position:0 100% !important;color:var(--color-ink) !important;gap:36px !important}
 
 
 /* Desktop service groups stay expanded; keep the first-level labels static. */
@@ -286,6 +287,9 @@
   --color-red-deep: #BD0000;
   --color-surface: #DDE0E5;
   --color-card: #F4F5F7;
+  --color-border: #C2C5CA;
+  --color-note: rgba(15,15,15,.64);
+  --color-note-dark: rgba(233,235,239,.72);
   --font-body: Onest, system-ui, sans-serif;
   --font-display: Steelfish, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -365,7 +369,7 @@ h3{font:var(--type-h3)}
 h4{font:var(--type-h4)}
 h5{font:var(--type-h5)}
 h6{font:var(--type-h6)}
-p:not(.pm-pricing__label):not(.pm-stage__kicker):not(.pm-stage__gain){font:var(--type-body);color:inherit!important;opacity:1}
+p{font:var(--type-body)}
 .type-lead{font:var(--type-lead);color:inherit!important;opacity:1}
 .type-body{font:var(--type-body);color:inherit!important;opacity:1}
 .type-body-small{font:var(--type-body-small);color:inherit!important;opacity:1}
@@ -379,7 +383,7 @@ p:not(.pm-pricing__label):not(.pm-stage__kicker):not(.pm-stage__gain){font:var(-
    copy at right. Sections with a CTA or a bespoke composition can opt out. */
 .section-heading-pair{display:grid;grid-template-columns:var(--guide-columns);column-gap:var(--guide-gap);align-items:end}
 .section-heading-pair>.section-heading-pair__title{grid-column:1;width:auto;min-width:0;max-width:none;overflow-wrap:anywhere}
-.section-heading-pair>.section-heading-pair__subtitle{grid-column:2;align-self:end;margin:0;max-width:760px;font:var(--type-body);color:inherit!important;opacity:1;text-wrap:pretty}
+.section-heading-pair>.section-heading-pair__subtitle{grid-column:2;align-self:end;margin:0;max-width:760px;font:var(--type-body);color:inherit;text-wrap:pretty}
 @media(max-width:760px){.section-heading-pair{grid-template-columns:minmax(0,1fr);row-gap:var(--space-4)}.section-heading-pair>.section-heading-pair__title,.section-heading-pair>.section-heading-pair__subtitle{grid-column:1}}
 /* Header follows its theme: light bar over the light hero (ink text, black
    wordmark), dark bar when the dark variant is restored. */
@@ -419,7 +423,15 @@ p:not(.pm-pricing__label):not(.pm-stage__kicker):not(.pm-stage__gain){font:var(-
    page background and the page shell; opaque sections cover it, transparent
    ones show it through. The shell keeps its plain background when the field
    is disabled (touch devices, no hover). */
-.home-shell{background:#E9EBEF}
+.home-shell{margin:0 auto;overflow:clip;background:var(--color-paper)}
 .st-dots{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-body.has-dots{background:var(--color-paper,#E9EBEF)}
+body.has-dots{background:var(--color-paper)}
 body.has-dots .home-shell,body.has-dots .performance-page{position:relative;z-index:1;background:transparent}
+
+.library-cta{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;padding:var(--space-4) var(--space-5);border:1px solid currentColor;font:var(--type-button);letter-spacing:.08em;text-transform:uppercase;overflow-wrap:anywhere;transition:background .25s,color .25s}
+.library-cta:hover{background:var(--color-red);color:var(--color-paper)}
+.library-cta>span{flex:none}
+:where([id]){scroll-margin-top:115px}
+@media(max-width:768px){:where([id]){scroll-margin-top:90px}}
+
+.section-alias{display:block;height:0}

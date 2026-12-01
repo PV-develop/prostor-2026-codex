@@ -12,7 +12,8 @@ export type PageId =
   | 'targeted-advertising'
   | 'yandex-promostranitsy'
   | 'avito'
-  | 'seo-category-article';
+  | 'seo-category-article'
+  | 'ai-optimization';
 
 export interface SitePage {
   id: PageId;
@@ -47,6 +48,12 @@ export const sitePages: SitePage[] = [
     kind: 'service', menuGroup: 'promotion', homeDirection: true,
     description: 'Развиваем видимость сайта в поиске и привлекаем тех, кто уже ищет ваши товары и услуги.',
     tags: 'Яндекс · Google · Зарубеж',
+  },
+  {
+    id: 'ai-optimization', title: 'AI-оптимизация', href: '/services/ai-optimizaciya/',
+    kind: 'service', menuGroup: 'promotion', homeDirection: true,
+    description: 'Помогаем бренду быть точнее представленным в ответах ИИ и измерять динамику видимости.',
+    tags: 'AI-поиск · GEO/AEO · аудит',
   },
   {
     id: 'seo-internet-store', title: 'SEO для интернет-магазинов', href: '/services/seo-internet-magazinov/',

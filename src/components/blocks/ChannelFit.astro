@@ -1,0 +1,15 @@
+---
+interface Props { id: string; navLabel?: string | null; kicker?: string; paragraphs: string[]; cta?: { label: string; href: string } }
+const { id, navLabel, kicker, paragraphs, cta } = Astro.props;
+---
+<section class="channel-fit" id={id} data-page-nav={navLabel ?? undefined} aria-labelledby={`${id}-title`}>
+  <div>{kicker && <p class="channel-fit__kicker">{kicker}</p>}<h2 id={`${id}-title`}><slot name="heading" /></h2></div>
+  <div class="channel-fit__copy">{paragraphs.map(text => <p>{text}</p>)}{cta && <a class="library-cta" href={cta.href}>{cta.label}<span aria-hidden="true">→</span></a>}</div>
+</section>
+<style>
+.channel-fit{display:grid;grid-template-columns:var(--guide-columns);column-gap:var(--guide-gap);align-items:start;padding:var(--section-space-y) var(--gutter);background:var(--color-ink);color:var(--color-paper)}
+.channel-fit__kicker{margin:0 0 var(--space-5);font:var(--type-meta);color:var(--color-red);text-transform:uppercase;letter-spacing:.08em}
+.channel-fit__copy p{margin:0 0 var(--space-5);font:var(--type-body);color:var(--color-note-dark)}
+.channel-fit .library-cta{margin-top:var(--space-6)}
+@media(max-width:1000px){.channel-fit{grid-template-columns:1fr;gap:var(--space-8)}}
+</style>

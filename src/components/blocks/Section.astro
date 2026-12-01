@@ -1,0 +1,20 @@
+---
+interface Props { id: string; navLabel?: string | null; fullWidth?: boolean }
+const { id, navLabel, fullWidth = false } = Astro.props;
+---
+<section class:list={['library-section', !fullWidth && 'pm-section']} id={id} data-page-nav={navLabel ?? undefined} aria-labelledby={`${id}-title`}>
+  <div class:list={['pm-section__title-row', 'section-heading-pair', fullWidth && 'library-section__heading']}>
+    <h2 class="page-display-heading section-heading-pair__title" id={`${id}-title`}><slot name="heading" /></h2>
+    {Astro.slots.has('description') && <p class="pm-section__lead section-heading-pair__subtitle"><slot name="description" /></p>}
+  </div>
+  <slot />
+  {Astro.slots.has('note') && <div class="section-note"><p><slot name="note" /></p></div>}
+</section>
+<style is:global>
+.library-section{padding-block:var(--section-space-y)}
+.library-section__heading{padding-inline:var(--gutter)}
+.library-section__rows{border-top:1px solid var(--color-border)}
+.section-note{display:grid;grid-template-columns:var(--guide-columns);column-gap:var(--guide-gap);margin-top:var(--space-6)}
+.section-note>p{grid-column:2;margin:0;font:var(--type-body-small);color:var(--color-note);max-width:760px}
+@media(max-width:760px){.section-note{grid-template-columns:minmax(0,1fr)}.section-note>p{grid-column:1}}
+</style>

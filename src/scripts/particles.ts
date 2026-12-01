@@ -11,7 +11,7 @@ export function initParticles(el, shape = 'text') {
     // Resting pose of the figure. The pyramid sits upright with a slight 3/4 yaw
     // and a raised camera so two side faces and the base geometry read as volume.
     // Softer perspective keeps the near base vertex from spilling past the hero.
-    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : shape === 'target' ? { rz: 0, ry: .48, rx: .10, f: 1900 } : shape === 'spiral' ? { rz: -6, ry: .2, rx: .34, f: 1900 } : shape === 'avito' ? { rz: 0, ry: .14, rx: .08, f: 1900 } : { rz: 20, ry: -.18, rx: .06, f: F };
+    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : shape === 'target' ? { rz: 0, ry: .48, rx: .10, f: 1900 } : shape === 'spiral' ? { rz: -6, ry: .2, rx: .34, f: 1900 } : shape === 'hourglass' ? { rz: 0, ry: .12, rx: .04, f: 1900 } : shape === 'avito' ? { rz: 0, ry: .14, rx: .08, f: 1900 } : { rz: 20, ry: -.18, rx: .06, f: F };
     const host = el.closest('[data-screen-label]') || el.parentElement;
     const capEl = host.querySelector('[data-cap]'), cap = capEl && { lines: [...capEl.querySelectorAll('[data-cap-line]')], plate: capEl.querySelector('[data-cap-plate]') };
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
@@ -76,6 +76,8 @@ export function initParticles(el, shape = 'text') {
       } else if (shape === 'spiral') {
         // The reference is a tall, soft-edged particle ribbon winding through
         // depth. Its points are generated below instead of rasterizing a mask.
+      } else if (shape === 'hourglass') {
+        // The hourglass is sampled directly as a soft 3D particle cloud.
       } else if (shape === 'avito') {
         for (const sphere of avitoSpheres) {
           mc.beginPath(); mc.arc(sphere.x, sphere.y, sphere.r, 0, Math.PI * 2); mc.fill();
@@ -89,6 +91,8 @@ export function initParticles(el, shape = 'text') {
         x1 = mw - x0;
         y0 = (mh - directSize * .7) / 2;
         y1 = mh - y0;
+      } else if (shape === 'hourglass') {
+        x0 = mw * .05; x1 = mw * .95; y0 = mh * .04; y1 = mh * .96;
       } else if (shape === 'spiral') {
         x0 = mw * .12; x1 = mw * .88; y0 = mh * .04; y1 = mh * .96;
       } else if (shape === 'avito') {
@@ -102,14 +106,14 @@ export function initParticles(el, shape = 'text') {
       // span-derived pose sat ~70px low of the block centre) and carry the
       // caption along so it stays glued to the pyramid's centre. Mobile keeps
       // the in-column placement of its own stacked row.
-      if (shape === 'pyramid' || shape === 'spiral' || shape === 'avito' || direct) {
+      if (shape === 'pyramid' || shape === 'spiral' || shape === 'hourglass' || shape === 'avito' || direct) {
         if (matchMedia('(min-width:769px)').matches) {
           const dy = H / 2 - ocy;
           ocy = H / 2;
           if (capEl) capEl.style.top = `calc(50% + ${dy.toFixed(1)}px)`;
         } else if (capEl) capEl.style.top = '50%';
       }
-      if ((shape === 'spiral' || shape === 'avito') && matchMedia('(max-width:768px)').matches) {
+      if ((shape === 'spiral' || shape === 'hourglass' || shape === 'avito') && matchMedia('(max-width:768px)').matches) {
         ocy = r.top - hr.top + r.height / 2;
       }
       base = hr.top + scrollY + ocy + (y1 - y0) / 2; GR = Math.max(x1 - x0, y1 - y0) * .85; P = [];
@@ -176,6 +180,60 @@ export function initParticles(el, shape = 'text') {
                 false, ghost ? .25 : (ridge ? .9 : .6) * bScale);
             }
           }
+        }
+      } else if (shape === 'hourglass') {
+        const height = Math.min(r.height * .92, w * 1.12);
+        const half = height / 2;
+        const upperWidth = Math.min(w * .46, height * .46);
+        const lowerWidth = Math.min(w * .46, height * .46);
+        const rings = Math.round(height / (mw < 560 ? 3.7 : 3.2));
+        for (let row = 0; row <= rings; row++) {
+          const t = row / rings;
+          const y = -half + t * height;
+          let radius;
+          if (t <= .5) {
+            const q = 1 - t * 2;
+            radius = upperWidth * Math.pow(q, .82) + height * .012;
+          } else {
+            const q = (t - .5) * 2;
+            radius = height * .012 + lowerWidth * Math.pow(q, .92);
+          }
+          const count = Math.max(2, Math.round(radius * 2 / (mw < 560 ? 4.8 : 4.1)));
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const radial = Math.sqrt(Math.random()) * radius;
+            const jitter = (Math.random() - .5) * height * .012;
+            const neck = Math.exp(-Math.pow((t - .5) / .055, 2));
+            const lower = Math.max(0, (t - .52) / .48);
+            const highlight = .25 + .55 * lower + .2 * Math.random();
+            if (Math.random() > (.46 + .42 * neck + .26 * lower)) continue;
+            add(cx + Math.cos(angle) * radial + jitter, cy + y,
+              Math.sin(angle) * radial * .68, false, .18 + highlight * .75,
+              .18 + .56 * highlight + .2 * Math.random());
+          }
+        }
+        const streamCount = Math.round(height * .7);
+        for (let i = 0; i < streamCount; i++) {
+          const t = Math.random();
+          const y = (t - .5) * height * .34;
+          const spread = height * (.003 + Math.abs(t - .5) * .016);
+          add(cx + (Math.random() - .5) * spread, cy + y,
+            (Math.random() - .5) * spread * .8, false, .02 + Math.random() * .05,
+            .12 + Math.random() * .16);
+        }
+        const haloCount = Math.round(height * 5);
+        for (let i = 0; i < haloCount; i++) {
+          const t = Math.random();
+          const q = t < .5 ? 1 - t * 2 : (t - .5) * 2;
+          const baseRadius = t < .5
+            ? upperWidth * Math.pow(q, .82)
+            : lowerWidth * Math.pow(q, .92);
+          if (Math.random() > (t < .5 ? .32 : .2)) continue;
+          const angle = Math.random() * Math.PI * 2;
+          const radius = baseRadius * (1.04 + Math.random() * .4) + height * .02;
+          add(cx + Math.cos(angle) * radius, cy + (t - .5) * height,
+            Math.sin(angle) * radius * .56, false, .1 + Math.random() * .45,
+            .08 + Math.random() * .22);
         }
       } else if (shape === 'spiral') {
         // Sample a tube perpendicular to the helix tangent. The radial and

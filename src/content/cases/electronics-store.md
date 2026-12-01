@@ -8,5 +8,4 @@ label: "SEO + таргет"
 sector: "E-commerce"
 value: 110
 metric: "Органики за 12 месяцев"
-href: "#"
 ---

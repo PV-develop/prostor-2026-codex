@@ -10,20 +10,20 @@ interface StageTimelineItem {
   detail?: string;
   image: string;
 }
-interface Props { items: StageTimelineItem[]; id?: string; navLabel?: string }
-const { items: stages, id = 'stages', navLabel } = Astro.props;
+interface Props { items: StageTimelineItem[]; id?: string; navLabel?: string; note?: string; showDescription?: boolean }
+const { items: stages, id = 'stages', navLabel, note, showDescription = true } = Astro.props;
 const headingId = `${id}-title`;
 ---
 <section class="pm-stage" id={id} data-page-nav={navLabel} aria-labelledby={headingId} style={`--stage-n:${stages.length}`}>
   <header class="pm-stage__mobile-head section-heading-pair">
     <h2 class="section-heading-pair__title" id={headingId}><slot name="heading">От диагностики <span>до оптимизации</span></slot></h2>
-    <p class="pm-stage__lead section-heading-pair__subtitle"><slot name="description">Разбираем исходную ситуацию, согласуем план и запускаем кампании.</slot></p>
+    {showDescription && <p class="pm-stage__lead section-heading-pair__subtitle"><slot name="description">Разбираем исходную ситуацию, согласуем план и запускаем кампании.</slot></p>}
   </header>
   <div class="pm-stage__pin">
     <div class="pm-stage__frame">
       <header class="pm-stage__head pm-stage__head--pinned section-heading-pair" aria-hidden="true">
         <h2 class="section-heading-pair__title"><slot name="heading">От диагностики <span>до оптимизации</span></slot></h2>
-        <p class="pm-stage__lead section-heading-pair__subtitle"><slot name="description">Разбираем исходную ситуацию, согласуем план и запускаем кампании.</slot></p>
+        {showDescription && <p class="pm-stage__lead section-heading-pair__subtitle"><slot name="description">Разбираем исходную ситуацию, согласуем план и запускаем кампании.</slot></p>}
       </header>
       <div class="pm-stage__timeline">
         {stages.map((stage) => <div class="pm-stage__point"><span class="pm-stage__mark" aria-hidden="true"></span><span class="pm-stage__name">{stage.short}</span><span class="pm-stage__dur">{stage.duration}</span></div>)}
@@ -42,6 +42,7 @@ const headingId = `${id}-title`;
     </div>
   </div>
 </section>
+{note && <div class="timeline-note"><div class="section-note"><p>{note}</p></div></div>}
 <script>
   // Alt process block: the section pins a full-screen frame for N screens
   // while the vertical scroll walks the stages left → right. Each stage owns
@@ -87,3 +88,5 @@ const headingId = `${id}-title`;
     check();
   })();
 </script>
+
+<style>.timeline-note{padding:0 var(--gutter) var(--space-6);color:var(--color-note)}</style>

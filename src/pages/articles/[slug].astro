@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pageSections, blockEntries } from '../../content/blocks';
 import PageBlocks from '../../components/content/PageBlocks.astro';
 import SiteHeader from '../../components/blocks/SiteHeader.astro';
 import '../../styles/global.css';
@@ -16,7 +17,7 @@ const { title, description, cover, blocks, noindex } = entry.data;
 const { Content } = await render(entry);
 ---
 <BaseLayout {title} {description} {noindex}>
-  <SiteHeader sections={blocks.map(block => block.type)} />
+  <SiteHeader pageSections={pageSections(blocks)} contactHref={blockEntries(blocks).find(entry => entry.block.type === 'contacts') ? `#${blockEntries(blocks).find(entry => entry.block.type === 'contacts')!.id}` : undefined} />
   <main class="performance-page">
     <article class="article">
       <h1>{title}</h1>

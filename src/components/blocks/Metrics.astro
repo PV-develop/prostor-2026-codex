@@ -1,16 +1,16 @@
 ---
 import '../../styles/performance.css';
-interface Props { items: { title: string; description: string }[] }
-const { items } = Astro.props;
+interface Props { items: { title: string; description: string }[]; id?: string; navLabel?: string | null; note?: string; showDescription?: boolean }
+const { items, id = 'metrics', navLabel, note, showDescription = true } = Astro.props;
 ---
-<section class="pm-metrics" id="metrics" data-page-nav="Метрики" aria-labelledby="pm-metrics-title">
-  <div class="pm-section__title-row section-heading-pair"><h2 class="page-display-heading section-heading-pair__title" id="pm-metrics-title"><slot name="heading">Согласовываем показатели<br />до запуска</slot></h2><p class="section-heading-pair__subtitle" style="color:rgba(233,235,239,.72)"><slot name="description">Для каждого проекта выбираем применимые показатели и фиксируем, что именно считаем лидом, целевым обращением и продажей. При необходимости настраиваем аналитику: от базовых целей в Метрике до полноценной сквозной аналитики.</slot></p></div>
+<section class="pm-metrics" id={id} data-page-nav={navLabel === null ? undefined : navLabel ?? 'Метрики'} aria-labelledby={`${id}-title`}>
+  <div class="pm-section__title-row section-heading-pair"><h2 class="page-display-heading section-heading-pair__title" id={`${id}-title`}><slot name="heading">Согласовываем показатели<br />до запуска</slot></h2>{showDescription && <p class="section-heading-pair__subtitle" style="color:rgba(233,235,239,.72)"><slot name="description">Для каждого проекта выбираем применимые показатели и фиксируем, что именно считаем лидом, целевым обращением и продажей. При необходимости настраиваем аналитику: от базовых целей в Метрике до полноценной сквозной аналитики.</slot></p>}</div>
   {Astro.slots.has('content') ? <slot name="content" /> : <div class="pm-metric-grid">
     {items.map((item, index) => (
       <article><span>{String(index + 1).padStart(2, '0')}</span><h3>{item.title}</h3><p>{item.description}</p></article>
     ))}
   </div>}
-  {Astro.slots.has('foot') && <div class="pm-metrics__foot-wrap"><slot name="foot" /></div>}
+  {(note || Astro.slots.has('foot')) && <div class="pm-metrics__foot-wrap"><p class="pm-metrics__foot"><slot name="foot">{note}</slot></p></div>}
 </section>
 <script>
   // Metrics sweep: a horizontal red line grows from the screen's left edge
@@ -20,8 +20,7 @@ const { items } = Astro.props;
   // back plays the whole thing in reverse (far end retracts first). Rows
   // sweep one after another on narrow layouts where the grid wraps.
   (() => {
-    const grid = document.querySelector<HTMLElement>('.pm-metric-grid');
-    if (!grid) return;
+    document.querySelectorAll<HTMLElement>('.pm-metric-grid').forEach(grid => {
     const nums = [...grid.querySelectorAll<HTMLElement>('article > span')];
     const SPEED = 0.8, GAP = 5, NDUR = 400; // px per ms, digit clearance, number fade
     let shown = false;
@@ -102,5 +101,8 @@ const { items } = Astro.props;
     addEventListener('scroll', check, { passive: true });
     window.setInterval(check, 400);
     check();
+    });
   })();
 </script>
+
+<style is:global>.pm-metric-grid:has(>article:only-of-type){grid-template-columns:minmax(0,1fr)}</style>

@@ -121,20 +121,63 @@ document.addEventListener('focusout', (event) => {
   if (group) setFieldState(group, false);
 });
 
-document.addEventListener('change', (event) => {
-  const input = event.target;
-  if (!(input instanceof HTMLInputElement) || input.type !== 'file') return;
-  const label = input.parentElement?.querySelector<HTMLElement>('span');
-  if (label && input.files?.[0]) label.textContent = input.files[0].name;
-});
-
-document.addEventListener('submit', (event) => {
-  const form = event.target;
-  if (!(form instanceof HTMLFormElement)) return;
-  event.preventDefault();
-  const buttonLabel = form.querySelector<HTMLElement>('button[type="submit"] span');
-  if (buttonLabel) buttonLabel.textContent = 'Заявка отправлена';
-});
+const draftForms = [...document.querySelectorAll<HTMLFormElement>('[data-contact-draft]')];
+for (const [formIndex, form] of draftForms.entries()) {
+  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select')];
+  for (const [fieldIndex, field] of fields.entries()) {
+    const error = document.createElement('span');
+    error.className = 'form-error';
+    error.id = `form-${formIndex}-field-${fieldIndex}-error`;
+    field.setAttribute('aria-describedby', error.id);
+    field.closest('label')?.append(error);
+    field.addEventListener('invalid', () => {
+      error.textContent = field.validationMessage;
+      field.setAttribute('aria-invalid', 'true');
+    });
+    field.addEventListener('input', () => {
+      field.setCustomValidity(''); error.textContent = ''; field.removeAttribute('aria-invalid');
+      form.querySelector<HTMLElement>('.form-status')!.textContent = '';
+    });
+  }
+  const file = form.querySelector<HTMLInputElement>('input[type="file"]');
+  file?.addEventListener('change', () => {
+    const selected = file.files?.[0];
+    const name = form.querySelector<HTMLElement>('[data-file-name]');
+    if (name) name.textContent = selected?.name ?? 'Приложить бриф или документ';
+    const allowed = /\.(pdf|docx?|xlsx?|pptx?|txt)$/i;
+    file.setCustomValidity(selected && selected.size > 20 * 1024 * 1024 ? 'Выберите файл до 20 МБ.' : selected && !allowed.test(selected.name) ? 'Выберите PDF, DOC, XLS, PPT или TXT.' : '');
+    if (!file.validity.valid) file.reportValidity();
+  });
+  let opening = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (opening) return;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const phone = form.elements.namedItem('phone') as HTMLInputElement;
+    name.setCustomValidity(name.value.trim() ? '' : 'Укажите имя.');
+    const hasContact = Boolean(email.value.trim() || phone.value.trim());
+    email.setCustomValidity(hasContact ? '' : 'Укажите почту или телефон для ответа.');
+    phone.setCustomValidity(phone.value.trim() && phone.value.replace(/\D/g, '').length < 7 ? 'Проверьте номер телефона.' : '');
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const pageTitle = document.querySelector('h1')?.textContent?.trim() ?? document.title;
+    const lines = [`Страница: ${pageTitle}`, `Адрес: ${location.href}`];
+    for (const [key,label] of [['name','Имя'],['email','Почта'],['phone','Телефон'],['website','Сайт'],['message','Задача'],['scenario','Сценарий']]) {
+      const value = data.get(key); if (typeof value === 'string' && value.trim()) lines.push(`${label}: ${value.trim()}`);
+    }
+    if (file?.files?.[0]) lines.push(`Приложить вручную: ${file.files[0].name}`);
+    lines.push('Согласие на передачу данных для ответа: да.');
+    const draft = `${form.dataset.recipient}?subject=${encodeURIComponent(`Заявка: ${pageTitle}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    opening = true;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    submit.disabled = true;
+    form.querySelector<HTMLElement>('.form-status')!.textContent = 'Письмо подготовлено для почтовой программы. Заявка ещё не отправлена. Если окно не открылось, воспользуйтесь адресом почты в контактах. Данные формы сохранены.';
+    // Opening a draft never reports delivery; the user reviews and sends it in their mail client.
+    const handoff = document.createElement('a'); handoff.href = draft; handoff.click();
+    window.setTimeout(() => { opening = false; submit.disabled = false; }, 1200);
+  });
+}
 
 const revealObserver = new IntersectionObserver((entries, observer) => {
   for (const entry of entries) {

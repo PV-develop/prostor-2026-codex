@@ -1,0 +1,14 @@
+---
+interface Props { text: string; links?: { label: string; href: string }[] }
+const { text, links = [] } = Astro.props;
+const parts: { text: string; href?: string }[] = [];
+let rest = text;
+for (const link of links) {
+  const index = rest.indexOf(link.label);
+  if (index < 0) continue;
+  parts.push({ text: rest.slice(0, index) }, { text: link.label, href: link.href });
+  rest = rest.slice(index + link.label.length);
+}
+parts.push({ text: rest });
+---
+{parts.map(part => part.href ? <a href={part.href}>{part.text}</a> : part.text)}

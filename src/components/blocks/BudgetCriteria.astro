@@ -1,10 +1,10 @@
 ---
 import '../../styles/performance.css';
-interface Props { items: { label: string; title: string; description?: string; featured?: boolean; href?: string }[]; columns?: 3 | 4; ariaLabel?: string }
-const { items: budgetCriteria, columns = 3, ariaLabel = 'Куда направляем бюджет' } = Astro.props;
+interface Props { items: { label: string; title: string; description?: string; featured?: boolean; href?: string }[]; columns?: 3 | 4; showHeading?: boolean; ariaLabel?: string }
+const { items: budgetCriteria, columns = 3, showHeading = true, ariaLabel = 'Куда направляем бюджет' } = Astro.props;
 ---
 <div class:list={['pm-budget-v2', columns === 4 && 'pm-budget-v2--four']} aria-label={ariaLabel}>
-  <h2 class="pm-budget-v2__title"><slot name="heading">Куда направляем <span>бюджет</span></slot></h2>
+  {showHeading && <h2 class="pm-budget-v2__title"><slot name="heading">Куда направляем <span>бюджет</span></slot></h2>}
   <div class="pm-budget-v2__principle">
     <div><span class="pm-budget-v2__eyebrow">Правило распределения</span><h4><slot name="principle">Не распределяем бюджет поровну между площадками.</slot></h4></div>
     <p><slot name="principle-description">Сначала определяем приоритеты и критерии проверки, затем корректируем план по результатам.</slot></p>
@@ -24,10 +24,10 @@ const { items: budgetCriteria, columns = 3, ariaLabel = 'Куда направл
   </div>
 </div>
 <style is:global>
-:is(#approach,.pm-budget-v2).pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pm-budget-v2.pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pm-budget-v2__card--link{color:inherit;text-decoration:none;transition:background-color .2s,outline-color .2s}
-.pm-budget-v2__card--link:hover{background:#F4F5F7}
-.pm-budget-v2__card--link:focus-visible{outline:2px solid var(--color-red,#FA001E);outline-offset:-2px}
-@media(max-width:1000px){:is(#approach,.pm-budget-v2).pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){:is(#approach,.pm-budget-v2).pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:1fr}}
+.pm-budget-v2__card--link:hover{background:var(--color-card)}
+.pm-budget-v2__card--link:focus-visible{outline:2px solid var(--color-red);outline-offset:-2px}
+@media(max-width:1000px){.pm-budget-v2.pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.pm-budget-v2.pm-budget-v2--four .pm-budget-v2__grid{grid-template-columns:1fr}}
 </style>

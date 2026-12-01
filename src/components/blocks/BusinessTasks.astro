@@ -1,9 +1,9 @@
 ---
 import '../../styles/performance.css';
 interface Props {
-  items: { title: string; description: string; note?: string }[];
+  items: { title: string; description: string; note?: string; noteLabel?: string }[];
   id?: string;
-  navLabel?: string;
+  navLabel?: string | null;
   reverse?: boolean;
   lead?: string;
   photo?: { src: string; alt: string };
@@ -18,10 +18,10 @@ const {
 } = Astro.props;
 const titleId = `pm-${id}-title`;
 ---
-<section class:list={['pm-section', 'pm-tasks', reverse && 'pm-tasks--reverse']} id={id} data-page-nav={navLabel} aria-labelledby={titleId}>
+<section class:list={['pm-section', 'pm-tasks', reverse && 'pm-tasks--reverse']} id={id} data-page-nav={navLabel ?? undefined} aria-labelledby={titleId}>
   <div class="pm-section__intro section-heading-pair">
     <h2 class="page-display-heading section-heading-pair__title" id={titleId}><slot name="heading">Когда нужна работа с <span lang="en">performance</span></slot></h2>
-    {lead && <p class="pm-section__lead section-heading-pair__subtitle">{lead}</p>}
+    {(Astro.slots.has('description') || lead) && <p class="pm-section__lead section-heading-pair__subtitle"><slot name="description">{lead}</slot></p>}
   </div>
   <div class="pm-tasks__split">
     <div class="pm-tasks__aside">
@@ -33,6 +33,6 @@ const titleId = `pm-${id}-title`;
         </div>}
       </div>
     </div>
-    <div class="pm-task-list">{tasks.map((item) => <article class="pm-task-row"><h3>{item.title}</h3><p>{item.description}</p>{item.note && <p class="pm-task-row__note"><b>Что потребуется</b>{item.note}</p>}</article>)}</div>
+    <div class="pm-task-list">{tasks.map((item) => <article class="pm-task-row"><h3>{item.title}</h3><p>{item.description}</p>{item.note && <p class="pm-task-row__note"><b>{item.noteLabel ?? 'Что потребуется'}</b>{item.note}</p>}</article>)}</div>
   </div>
 </section>
