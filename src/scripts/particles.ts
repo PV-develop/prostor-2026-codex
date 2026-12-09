@@ -11,7 +11,7 @@ export function initParticles(el, shape = 'text') {
     // Resting pose of the figure. The pyramid sits upright with a slight 3/4 yaw
     // and a raised camera so two side faces and the base geometry read as volume.
     // Softer perspective keeps the near base vertex from spilling past the hero.
-    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : shape === 'target' ? { rz: 0, ry: .48, rx: .10, f: 1900 } : shape === 'spiral' ? { rz: -6, ry: .2, rx: .34, f: 1900 } : shape === 'hourglass' ? { rz: 0, ry: .12, rx: .04, f: 1900 } : shape === 'avito' ? { rz: 0, ry: .14, rx: .08, f: 1900 } : { rz: 20, ry: -.18, rx: .06, f: F };
+    const POSE = shape === 'direct' ? { rz: -3, ry: .56, rx: .16, f: 1900 } : shape === 'pyramid' ? { rz: 0, ry: .26, rx: .36, f: 1900 } : shape === 'target' ? { rz: 0, ry: .48, rx: .10, f: 1900 } : shape === 'spiral' ? { rz: -6, ry: .2, rx: .34, f: 1900 } : shape === 'hourglass' ? { rz: 0, ry: .12, rx: .04, f: 1900 } : shape === 'avito' ? { rz: 0, ry: .14, rx: .08, f: 1900 } : { rz: 0, ry: -.18, rx: .06, f: F };
     const host = el.closest('[data-screen-label]') || el.parentElement;
     const capEl = host.querySelector('[data-cap]'), cap = capEl && { lines: [...capEl.querySelectorAll('[data-cap-line]')], plate: capEl.querySelector('[data-cap-plate]') };
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
